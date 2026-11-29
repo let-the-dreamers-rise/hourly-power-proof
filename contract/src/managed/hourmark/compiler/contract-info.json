@@ -1,0 +1,1236 @@
+{
+  "compiler-version": "0.36.1",
+  "compiler-commit": "7fa3a117c5e7efe9d2c51da04263e5f0b3509144",
+  "language-version": "0.28.0",
+  "runtime-version": "0.21.0",
+  "circuits": [
+    {
+      "name": "publicKey",
+      "pure": true,
+      "proof": false,
+      "arguments": [
+        {
+          "name": "sk",
+          "type": {
+            "type-name": "Bytes",
+            "length": 32
+          }
+        }
+      ],
+      "result-type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "certificateLeaf",
+      "pure": true,
+      "proof": false,
+      "arguments": [
+        {
+          "name": "gc",
+          "type": {
+            "type-name": "Struct",
+            "name": "GranularCertificate",
+            "elements": [
+              {
+                "name": "issuer",
+                "type": {
+                  "type-name": "Bytes",
+                  "length": 32
+                }
+              },
+              {
+                "name": "productionDevice",
+                "type": {
+                  "type-name": "Bytes",
+                  "length": 32
+                }
+              },
+              {
+                "name": "energySource",
+                "type": {
+                  "type-name": "Enum",
+                  "name": "EnergySource",
+                  "elements": [
+                    "solar",
+                    "wind",
+                    "hydro",
+                    "geothermal",
+                    "biomass",
+                    "nuclear",
+                    "gas",
+                    "coal",
+                    "oil",
+                    "other"
+                  ]
+                }
+              },
+              {
+                "name": "productionHour",
+                "type": {
+                  "type-name": "Uint",
+                  "maxval": 4294967295
+                }
+              },
+              {
+                "name": "bundleQuantityWh",
+                "type": {
+                  "type-name": "Uint",
+                  "maxval": 4294967295
+                }
+              },
+              {
+                "name": "accountHolder",
+                "type": {
+                  "type-name": "Bytes",
+                  "length": 32
+                }
+              },
+              {
+                "name": "bundleSecret",
+                "type": {
+                  "type-name": "Bytes",
+                  "length": 32
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "result-type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "certificateNullifier",
+      "pure": true,
+      "proof": false,
+      "arguments": [
+        {
+          "name": "gc",
+          "type": {
+            "type-name": "Struct",
+            "name": "GranularCertificate",
+            "elements": [
+              {
+                "name": "issuer",
+                "type": {
+                  "type-name": "Bytes",
+                  "length": 32
+                }
+              },
+              {
+                "name": "productionDevice",
+                "type": {
+                  "type-name": "Bytes",
+                  "length": 32
+                }
+              },
+              {
+                "name": "energySource",
+                "type": {
+                  "type-name": "Enum",
+                  "name": "EnergySource",
+                  "elements": [
+                    "solar",
+                    "wind",
+                    "hydro",
+                    "geothermal",
+                    "biomass",
+                    "nuclear",
+                    "gas",
+                    "coal",
+                    "oil",
+                    "other"
+                  ]
+                }
+              },
+              {
+                "name": "productionHour",
+                "type": {
+                  "type-name": "Uint",
+                  "maxval": 4294967295
+                }
+              },
+              {
+                "name": "bundleQuantityWh",
+                "type": {
+                  "type-name": "Uint",
+                  "maxval": 4294967295
+                }
+              },
+              {
+                "name": "accountHolder",
+                "type": {
+                  "type-name": "Bytes",
+                  "length": 32
+                }
+              },
+              {
+                "name": "bundleSecret",
+                "type": {
+                  "type-name": "Bytes",
+                  "length": 32
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "result-type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "paddingNullifier",
+      "pure": true,
+      "proof": false,
+      "arguments": [
+        {
+          "name": "gc",
+          "type": {
+            "type-name": "Struct",
+            "name": "GranularCertificate",
+            "elements": [
+              {
+                "name": "issuer",
+                "type": {
+                  "type-name": "Bytes",
+                  "length": 32
+                }
+              },
+              {
+                "name": "productionDevice",
+                "type": {
+                  "type-name": "Bytes",
+                  "length": 32
+                }
+              },
+              {
+                "name": "energySource",
+                "type": {
+                  "type-name": "Enum",
+                  "name": "EnergySource",
+                  "elements": [
+                    "solar",
+                    "wind",
+                    "hydro",
+                    "geothermal",
+                    "biomass",
+                    "nuclear",
+                    "gas",
+                    "coal",
+                    "oil",
+                    "other"
+                  ]
+                }
+              },
+              {
+                "name": "productionHour",
+                "type": {
+                  "type-name": "Uint",
+                  "maxval": 4294967295
+                }
+              },
+              {
+                "name": "bundleQuantityWh",
+                "type": {
+                  "type-name": "Uint",
+                  "maxval": 4294967295
+                }
+              },
+              {
+                "name": "accountHolder",
+                "type": {
+                  "type-name": "Bytes",
+                  "length": 32
+                }
+              },
+              {
+                "name": "bundleSecret",
+                "type": {
+                  "type-name": "Bytes",
+                  "length": 32
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "result-type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "emptySlotLeaf",
+      "pure": true,
+      "proof": false,
+      "arguments": [
+      ],
+      "result-type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "merkleRoot",
+      "pure": true,
+      "proof": false,
+      "arguments": [
+        {
+          "name": "path",
+          "type": {
+            "type-name": "Struct",
+            "name": "MerkleTreePath",
+            "elements": [
+              {
+                "name": "leaf",
+                "type": {
+                  "type-name": "Bytes",
+                  "length": 32
+                }
+              },
+              {
+                "name": "path",
+                "type": {
+                  "type-name": "Vector",
+                  "length": 16,
+                  "type": {
+                    "type-name": "Struct",
+                    "name": "MerkleTreePathEntry",
+                    "elements": [
+                      {
+                        "name": "sibling",
+                        "type": {
+                          "type-name": "Struct",
+                          "name": "MerkleTreeDigest",
+                          "elements": [
+                            {
+                              "name": "field",
+                              "type": {
+                                "type-name": "Field"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "name": "goes_left",
+                        "type": {
+                          "type-name": "Boolean"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "result-type": {
+        "type-name": "Struct",
+        "name": "MerkleTreeDigest",
+        "elements": [
+          {
+            "name": "field",
+            "type": {
+              "type-name": "Field"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "isRenewable",
+      "pure": true,
+      "proof": false,
+      "arguments": [
+        {
+          "name": "source",
+          "type": {
+            "type-name": "Enum",
+            "name": "EnergySource",
+            "elements": [
+              "solar",
+              "wind",
+              "hydro",
+              "geothermal",
+              "biomass",
+              "nuclear",
+              "gas",
+              "coal",
+              "oil",
+              "other"
+            ]
+          }
+        }
+      ],
+      "result-type": {
+        "type-name": "Boolean"
+      }
+    },
+    {
+      "name": "meterDayLeaf",
+      "pure": true,
+      "proof": false,
+      "arguments": [
+        {
+          "name": "md",
+          "type": {
+            "type-name": "Struct",
+            "name": "MeterDay",
+            "elements": [
+              {
+                "name": "meteringPoint",
+                "type": {
+                  "type-name": "Bytes",
+                  "length": 32
+                }
+              },
+              {
+                "name": "accountHolder",
+                "type": {
+                  "type-name": "Bytes",
+                  "length": 32
+                }
+              },
+              {
+                "name": "startHour",
+                "type": {
+                  "type-name": "Uint",
+                  "maxval": 4294967295
+                }
+              },
+              {
+                "name": "loadWh",
+                "type": {
+                  "type-name": "Vector",
+                  "length": 24,
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 4294967295
+                  }
+                }
+              },
+              {
+                "name": "salt",
+                "type": {
+                  "type-name": "Bytes",
+                  "length": 32
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "result-type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "claimId",
+      "pure": true,
+      "proof": false,
+      "arguments": [
+        {
+          "name": "md",
+          "type": {
+            "type-name": "Struct",
+            "name": "MeterDay",
+            "elements": [
+              {
+                "name": "meteringPoint",
+                "type": {
+                  "type-name": "Bytes",
+                  "length": 32
+                }
+              },
+              {
+                "name": "accountHolder",
+                "type": {
+                  "type-name": "Bytes",
+                  "length": 32
+                }
+              },
+              {
+                "name": "startHour",
+                "type": {
+                  "type-name": "Uint",
+                  "maxval": 4294967295
+                }
+              },
+              {
+                "name": "loadWh",
+                "type": {
+                  "type-name": "Vector",
+                  "length": 24,
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 4294967295
+                  }
+                }
+              },
+              {
+                "name": "salt",
+                "type": {
+                  "type-name": "Bytes",
+                  "length": 32
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "result-type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "addIssuer",
+      "pure": false,
+      "proof": true,
+      "arguments": [
+        {
+          "name": "issuer",
+          "type": {
+            "type-name": "Bytes",
+            "length": 32
+          }
+        }
+      ],
+      "result-type": {
+        "type-name": "Tuple",
+        "types": [
+        ]
+      }
+    },
+    {
+      "name": "removeIssuer",
+      "pure": false,
+      "proof": true,
+      "arguments": [
+        {
+          "name": "issuer",
+          "type": {
+            "type-name": "Bytes",
+            "length": 32
+          }
+        }
+      ],
+      "result-type": {
+        "type-name": "Tuple",
+        "types": [
+        ]
+      }
+    },
+    {
+      "name": "addAttestor",
+      "pure": false,
+      "proof": true,
+      "arguments": [
+        {
+          "name": "attestor",
+          "type": {
+            "type-name": "Bytes",
+            "length": 32
+          }
+        }
+      ],
+      "result-type": {
+        "type-name": "Tuple",
+        "types": [
+        ]
+      }
+    },
+    {
+      "name": "removeAttestor",
+      "pure": false,
+      "proof": true,
+      "arguments": [
+        {
+          "name": "attestor",
+          "type": {
+            "type-name": "Bytes",
+            "length": 32
+          }
+        }
+      ],
+      "result-type": {
+        "type-name": "Tuple",
+        "types": [
+        ]
+      }
+    },
+    {
+      "name": "issueCertificate",
+      "pure": false,
+      "proof": true,
+      "arguments": [
+        {
+          "name": "gc",
+          "type": {
+            "type-name": "Struct",
+            "name": "GranularCertificate",
+            "elements": [
+              {
+                "name": "issuer",
+                "type": {
+                  "type-name": "Bytes",
+                  "length": 32
+                }
+              },
+              {
+                "name": "productionDevice",
+                "type": {
+                  "type-name": "Bytes",
+                  "length": 32
+                }
+              },
+              {
+                "name": "energySource",
+                "type": {
+                  "type-name": "Enum",
+                  "name": "EnergySource",
+                  "elements": [
+                    "solar",
+                    "wind",
+                    "hydro",
+                    "geothermal",
+                    "biomass",
+                    "nuclear",
+                    "gas",
+                    "coal",
+                    "oil",
+                    "other"
+                  ]
+                }
+              },
+              {
+                "name": "productionHour",
+                "type": {
+                  "type-name": "Uint",
+                  "maxval": 4294967295
+                }
+              },
+              {
+                "name": "bundleQuantityWh",
+                "type": {
+                  "type-name": "Uint",
+                  "maxval": 4294967295
+                }
+              },
+              {
+                "name": "accountHolder",
+                "type": {
+                  "type-name": "Bytes",
+                  "length": 32
+                }
+              },
+              {
+                "name": "bundleSecret",
+                "type": {
+                  "type-name": "Bytes",
+                  "length": 32
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "result-type": {
+        "type-name": "Tuple",
+        "types": [
+        ]
+      }
+    },
+    {
+      "name": "issueCertificateBatch",
+      "pure": false,
+      "proof": true,
+      "arguments": [
+        {
+          "name": "batch",
+          "type": {
+            "type-name": "Vector",
+            "length": 12,
+            "type": {
+              "type-name": "Struct",
+              "name": "GranularCertificate",
+              "elements": [
+                {
+                  "name": "issuer",
+                  "type": {
+                    "type-name": "Bytes",
+                    "length": 32
+                  }
+                },
+                {
+                  "name": "productionDevice",
+                  "type": {
+                    "type-name": "Bytes",
+                    "length": 32
+                  }
+                },
+                {
+                  "name": "energySource",
+                  "type": {
+                    "type-name": "Enum",
+                    "name": "EnergySource",
+                    "elements": [
+                      "solar",
+                      "wind",
+                      "hydro",
+                      "geothermal",
+                      "biomass",
+                      "nuclear",
+                      "gas",
+                      "coal",
+                      "oil",
+                      "other"
+                    ]
+                  }
+                },
+                {
+                  "name": "productionHour",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 4294967295
+                  }
+                },
+                {
+                  "name": "bundleQuantityWh",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 4294967295
+                  }
+                },
+                {
+                  "name": "accountHolder",
+                  "type": {
+                    "type-name": "Bytes",
+                    "length": 32
+                  }
+                },
+                {
+                  "name": "bundleSecret",
+                  "type": {
+                    "type-name": "Bytes",
+                    "length": 32
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "count",
+          "type": {
+            "type-name": "Uint",
+            "maxval": 255
+          }
+        }
+      ],
+      "result-type": {
+        "type-name": "Tuple",
+        "types": [
+        ]
+      }
+    },
+    {
+      "name": "attestMeterDay",
+      "pure": false,
+      "proof": true,
+      "arguments": [
+        {
+          "name": "md",
+          "type": {
+            "type-name": "Struct",
+            "name": "MeterDay",
+            "elements": [
+              {
+                "name": "meteringPoint",
+                "type": {
+                  "type-name": "Bytes",
+                  "length": 32
+                }
+              },
+              {
+                "name": "accountHolder",
+                "type": {
+                  "type-name": "Bytes",
+                  "length": 32
+                }
+              },
+              {
+                "name": "startHour",
+                "type": {
+                  "type-name": "Uint",
+                  "maxval": 4294967295
+                }
+              },
+              {
+                "name": "loadWh",
+                "type": {
+                  "type-name": "Vector",
+                  "length": 24,
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 4294967295
+                  }
+                }
+              },
+              {
+                "name": "salt",
+                "type": {
+                  "type-name": "Bytes",
+                  "length": 32
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "result-type": {
+        "type-name": "Tuple",
+        "types": [
+        ]
+      }
+    },
+    {
+      "name": "claimDay",
+      "pure": false,
+      "proof": true,
+      "arguments": [
+        {
+          "name": "startHour",
+          "type": {
+            "type-name": "Uint",
+            "maxval": 4294967295
+          }
+        },
+        {
+          "name": "matchBps",
+          "type": {
+            "type-name": "Uint",
+            "maxval": 65535
+          }
+        },
+        {
+          "name": "fullHours",
+          "type": {
+            "type-name": "Uint",
+            "maxval": 255
+          }
+        }
+      ],
+      "result-type": {
+        "type-name": "Tuple",
+        "types": [
+        ]
+      }
+    }
+  ],
+  "witnesses": [
+    {
+      "name": "callerSecret",
+      "arguments": [
+      ],
+      "result type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "meterDay",
+      "arguments": [
+      ],
+      "result type": {
+        "type-name": "Struct",
+        "name": "MeterDay",
+        "elements": [
+          {
+            "name": "meteringPoint",
+            "type": {
+              "type-name": "Bytes",
+              "length": 32
+            }
+          },
+          {
+            "name": "accountHolder",
+            "type": {
+              "type-name": "Bytes",
+              "length": 32
+            }
+          },
+          {
+            "name": "startHour",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 4294967295
+            }
+          },
+          {
+            "name": "loadWh",
+            "type": {
+              "type-name": "Vector",
+              "length": 24,
+              "type": {
+                "type-name": "Uint",
+                "maxval": 4294967295
+              }
+            }
+          },
+          {
+            "name": "salt",
+            "type": {
+              "type-name": "Bytes",
+              "length": 32
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "meterDayPath",
+      "arguments": [
+        {
+          "name": "leaf",
+          "type": {
+            "type-name": "Bytes",
+            "length": 32
+          }
+        }
+      ],
+      "result type": {
+        "type-name": "Struct",
+        "name": "MerkleTreePath",
+        "elements": [
+          {
+            "name": "leaf",
+            "type": {
+              "type-name": "Bytes",
+              "length": 32
+            }
+          },
+          {
+            "name": "path",
+            "type": {
+              "type-name": "Vector",
+              "length": 16,
+              "type": {
+                "type-name": "Struct",
+                "name": "MerkleTreePathEntry",
+                "elements": [
+                  {
+                    "name": "sibling",
+                    "type": {
+                      "type-name": "Struct",
+                      "name": "MerkleTreeDigest",
+                      "elements": [
+                        {
+                          "name": "field",
+                          "type": {
+                            "type-name": "Field"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "goes_left",
+                    "type": {
+                      "type-name": "Boolean"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "certificateSlot",
+      "arguments": [
+        {
+          "name": "hour",
+          "type": {
+            "type-name": "Uint",
+            "maxval": 255
+          }
+        }
+      ],
+      "result type": {
+        "type-name": "Struct",
+        "name": "CertificateSlot",
+        "elements": [
+          {
+            "name": "present",
+            "type": {
+              "type-name": "Boolean"
+            }
+          },
+          {
+            "name": "certificate",
+            "type": {
+              "type-name": "Struct",
+              "name": "GranularCertificate",
+              "elements": [
+                {
+                  "name": "issuer",
+                  "type": {
+                    "type-name": "Bytes",
+                    "length": 32
+                  }
+                },
+                {
+                  "name": "productionDevice",
+                  "type": {
+                    "type-name": "Bytes",
+                    "length": 32
+                  }
+                },
+                {
+                  "name": "energySource",
+                  "type": {
+                    "type-name": "Enum",
+                    "name": "EnergySource",
+                    "elements": [
+                      "solar",
+                      "wind",
+                      "hydro",
+                      "geothermal",
+                      "biomass",
+                      "nuclear",
+                      "gas",
+                      "coal",
+                      "oil",
+                      "other"
+                    ]
+                  }
+                },
+                {
+                  "name": "productionHour",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 4294967295
+                  }
+                },
+                {
+                  "name": "bundleQuantityWh",
+                  "type": {
+                    "type-name": "Uint",
+                    "maxval": 4294967295
+                  }
+                },
+                {
+                  "name": "accountHolder",
+                  "type": {
+                    "type-name": "Bytes",
+                    "length": 32
+                  }
+                },
+                {
+                  "name": "bundleSecret",
+                  "type": {
+                    "type-name": "Bytes",
+                    "length": 32
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "path",
+            "type": {
+              "type-name": "Struct",
+              "name": "MerkleTreePath",
+              "elements": [
+                {
+                  "name": "leaf",
+                  "type": {
+                    "type-name": "Bytes",
+                    "length": 32
+                  }
+                },
+                {
+                  "name": "path",
+                  "type": {
+                    "type-name": "Vector",
+                    "length": 16,
+                    "type": {
+                      "type-name": "Struct",
+                      "name": "MerkleTreePathEntry",
+                      "elements": [
+                        {
+                          "name": "sibling",
+                          "type": {
+                            "type-name": "Struct",
+                            "name": "MerkleTreeDigest",
+                            "elements": [
+                              {
+                                "name": "field",
+                                "type": {
+                                  "type-name": "Field"
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "name": "goes_left",
+                          "type": {
+                            "type-name": "Boolean"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "contracts": [
+  ],
+  "ledger": [
+    {
+      "name": "operator",
+      "index": 0,
+      "exported": true,
+      "storage": "Cell",
+      "type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "issuers",
+      "index": 1,
+      "exported": true,
+      "storage": "Set",
+      "type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "attestors",
+      "index": 2,
+      "exported": true,
+      "storage": "Set",
+      "type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "certificates",
+      "index": 3,
+      "exported": true,
+      "storage": "HistoricMerkleTree",
+      "depth": 16,
+      "type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "meterDays",
+      "index": 4,
+      "exported": true,
+      "storage": "HistoricMerkleTree",
+      "depth": 16,
+      "type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "spent",
+      "index": 5,
+      "exported": true,
+      "storage": "Map",
+      "key": {
+        "type-name": "Bytes",
+        "length": 32
+      },
+      "value": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "claims",
+      "index": 6,
+      "exported": true,
+      "storage": "Map",
+      "key": {
+        "type-name": "Bytes",
+        "length": 32
+      },
+      "value": {
+        "type-name": "Struct",
+        "name": "ClaimRecord",
+        "elements": [
+          {
+            "name": "claimant",
+            "type": {
+              "type-name": "Bytes",
+              "length": 32
+            }
+          },
+          {
+            "name": "startHour",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 4294967295
+            }
+          },
+          {
+            "name": "matchBps",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 65535
+            }
+          },
+          {
+            "name": "fullHours",
+            "type": {
+              "type-name": "Uint",
+              "maxval": 255
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "certificatesIssued",
+      "index": 7,
+      "exported": true,
+      "storage": "Counter"
+    },
+    {
+      "name": "meterDaysAttested",
+      "index": 8,
+      "exported": true,
+      "storage": "Counter"
+    },
+    {
+      "name": "claimsAccepted",
+      "index": 9,
+      "exported": true,
+      "storage": "Counter"
+    }
+  ]
+}

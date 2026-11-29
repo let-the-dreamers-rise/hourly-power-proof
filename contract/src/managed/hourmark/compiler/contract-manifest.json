@@ -1,0 +1,199 @@
+{
+  "manifest-version": "1",
+  "compiler-version": "0.36.1",
+  "compiler-commit": "7fa3a117c5e7efe9d2c51da04263e5f0b3509144",
+  "language-version": "0.28.0",
+  "runtime-version": "0.21.0",
+  "compiler": {
+    "type": "directory",
+    "contract-info.json": {
+      "type": "file",
+      "size": 29759,
+      "hash": "af7d7297cbdbc8aa14af2752fdaeef5490ce8f389e296342353c3c8a0a232a63"
+    }
+  },
+  "contract": {
+    "type": "directory",
+    "index.d.ts": {
+      "type": "file",
+      "size": 11122,
+      "hash": "4a1b3d7eb91ee928e33206ad2b2a2bc0181a8f927bc654840f1d16c0a4ca86e4"
+    },
+    "index.js": {
+      "type": "file",
+      "size": 203120,
+      "hash": "5199ded9adc09f379abe744d7bc3fdd2a66d285566a2b9fdf0a1e3fc4e27d354"
+    },
+    "index.js.map": {
+      "type": "file",
+      "size": 7534,
+      "hash": "ee9c723f58d58254726c8ffa2ae68445f9bb1a3cc9ec3e4cc996e6b40b23086e"
+    }
+  },
+  "zkir": {
+    "type": "directory",
+    "addAttestor.bzkir": {
+      "type": "file",
+      "size": 529,
+      "hash": "cfbb79c5427b548917ad300158975cff95f85d26feb5674ede419fc9c6d426e6"
+    },
+    "addAttestor.zkir": {
+      "type": "file",
+      "size": 2142,
+      "hash": "2f600d6d9b59e21fefbadd7c38090dc8e88bc4a7b38298899781ef35ad85465f"
+    },
+    "addIssuer.bzkir": {
+      "type": "file",
+      "size": 517,
+      "hash": "7675f62b74035afb638b6a32768bc90c78767a0c64ee49466ce1be64ba4f8691"
+    },
+    "addIssuer.zkir": {
+      "type": "file",
+      "size": 2130,
+      "hash": "b7be5d9f062737ab3b6e472d4de57b7d5407d3810bff05d28cc7f4fa9aabcbf5"
+    },
+    "attestMeterDay.bzkir": {
+      "type": "file",
+      "size": 1669,
+      "hash": "937e5b29ef633c026b74c3666052e70e606957dcf448c6e42f7f176522ca7eb3"
+    },
+    "attestMeterDay.zkir": {
+      "type": "file",
+      "size": 6998,
+      "hash": "596c2b5f769ad1c85a983153bc240ace78f5f974769ace6c8a904ff134185a37"
+    },
+    "claimDay.bzkir": {
+      "type": "file",
+      "size": 150454,
+      "hash": "bcddbf86a08832b655722dc48c27c0b78345d471f55ab0e8feffebd5320e8d13"
+    },
+    "claimDay.zkir": {
+      "type": "file",
+      "size": 466169,
+      "hash": "d160668d36038dff276fdc2ae19a7b01194c317d492e868a4bf5f4732e4d8b3e"
+    },
+    "issueCertificate.bzkir": {
+      "type": "file",
+      "size": 1281,
+      "hash": "0734c40ccd8a2bdd9d9d3cee4243713181f6088442d7483ffeb7b32e7d1163ff"
+    },
+    "issueCertificate.zkir": {
+      "type": "file",
+      "size": 4951,
+      "hash": "7d7bfaadbbdf96309a3634d3b277435f1e30833b1b78f03930a59a2742a73475"
+    },
+    "issueCertificateBatch.bzkir": {
+      "type": "file",
+      "size": 14593,
+      "hash": "29e70ef50dca183ac55fc2b4e742c4a402a770254f20e50f80776b94602253d6"
+    },
+    "issueCertificateBatch.zkir": {
+      "type": "file",
+      "size": 48418,
+      "hash": "dafa7e50a6960d81bbc99b28e1aab868f3433a6feebae9333476479e9bcbaffc"
+    },
+    "removeAttestor.bzkir": {
+      "type": "file",
+      "size": 509,
+      "hash": "5003669962a75b68605cc3853da311491bc6ad2045b374c478d4f97ee447fb1f"
+    },
+    "removeAttestor.zkir": {
+      "type": "file",
+      "size": 2073,
+      "hash": "96943e0ed40bec8d8c800c5ffec01c2ee4fbf6363c294b8bf13c733f222e3e9f"
+    },
+    "removeIssuer.bzkir": {
+      "type": "file",
+      "size": 497,
+      "hash": "8b38bf3b5b2f46a1ab1128e80f66689eb4c404785cd7cfd28ff0737a7af92254"
+    },
+    "removeIssuer.zkir": {
+      "type": "file",
+      "size": 2061,
+      "hash": "858433872899d4e5eeca383688efb030a125955a496e25b2f41ad5dc687cc2e7"
+    }
+  },
+  "keys": {
+    "type": "directory",
+    "addAttestor.prover": {
+      "type": "file",
+      "size": 11277089,
+      "hash": "99d591dc1f692b3d61ce37bff31585521bcf3fb5f4e9800b0bee89e3743b2483"
+    },
+    "addAttestor.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "a0d598b1b5cdaf93a9aee6a64e96a2f88a97a2105a09dd9182f1febfbe6332c0"
+    },
+    "addIssuer.prover": {
+      "type": "file",
+      "size": 11277077,
+      "hash": "45d045b42b1c4e4ab5ac8b2fe840a4a335511d3dc4658a7a913f560c7bb1d463"
+    },
+    "addIssuer.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "0143c49c1ad85244eff68fcdcbcc99a6578d9978555a1d485d4e7cb6fb0811fc"
+    },
+    "attestMeterDay.prover": {
+      "type": "file",
+      "size": 11278229,
+      "hash": "d8ad2bc4e5738825ab9f79a8e2aa6ab2ef09b8a41508eebca02320f8ad209065"
+    },
+    "attestMeterDay.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "d3223bec66af881e892b005dcb89dc7ee638927ad300018da6b70977134124f3"
+    },
+    "claimDay.prover": {
+      "type": "file",
+      "size": 90332360,
+      "hash": "4de61f6a973683b2fa7a2eafd98033f16118e6cc4b5350a9849b262c498aafc0"
+    },
+    "claimDay.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "cddd0ac8bb75c77a03e8a149e9336c64ef00e261375dfda185869f8b5338146e"
+    },
+    "issueCertificate.prover": {
+      "type": "file",
+      "size": 11277841,
+      "hash": "d9a7167d0d2328831d6c71848a1a1e77e719ebe5a5e660d3eca0ddb53eb50e25"
+    },
+    "issueCertificate.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "c4d9b871b12a080fc842f8e46dc8133879f2a638e9c6cda42ed75d308f1bb778"
+    },
+    "issueCertificateBatch.prover": {
+      "type": "file",
+      "size": 22563345,
+      "hash": "2f2775c7e36f0a6d238da9c9297805b83cf4402679615ff9b00e2325fd1ddad1"
+    },
+    "issueCertificateBatch.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "7ece3ac0700fb173c7a43f51175b8e06de1e9ba16de35310df2aa5e59ab78f71"
+    },
+    "removeAttestor.prover": {
+      "type": "file",
+      "size": 11277069,
+      "hash": "c64b77cf0f8d7a6c0ab4a5779900cdb37ae77df07727a10d7632f97bd4dade9e"
+    },
+    "removeAttestor.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "b87897a603dfe160b36a454b36d5efa6d3a6dc8d59a5b85adb15d12db87a5566"
+    },
+    "removeIssuer.prover": {
+      "type": "file",
+      "size": 11277057,
+      "hash": "2b647c4c4664832d3b3393ab916fdbdc5ea0adcdea972dd9af203da78f4b39f6"
+    },
+    "removeIssuer.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "f03335b59c9e60178014e15752a2d209228f05d82eb9105b9be8772d28fc1ea5"
+    }
+  }
+}

@@ -1,0 +1,298 @@
+// SPDX-License-Identifier: Apache-2.0
+//
+// Hourmark: hourly clean-power claims on Midnight.
+//
+// A factory proves that each hour of one day's electricity use was matched by
+// granular certificates (GCs), and that no certificate was claimed twice,
+// without publishing its hourly load curve.
+//
+// Roles
+//   operator  deploys the contract and registers issuers and meter attestors
+//   issuer    a certificate registry (EnergyTag GC scheme) that issues GC bundles
+//   attestor  a metering data provider that attests one meter-day of readings
+//   factory   holds GCs and meter-days and submits one claim per meter-day
+//   auditor   receives an audit package off-chain and checks it against the ledger
+
+pragma language_version 0.28;
+
+import CompactStandardLibrary;
+
+// ---------------------------------------------------------------------------
+// Types
+// ---------------------------------------------------------------------------
+
+// Energy source of the production device. Registries map their own source
+// codes onto these categories when they issue.
+export enum EnergySource { solar, wind, hydro, geothermal, biomass, nuclear, gas, coal, oil, other }
+
+// One granular certificate bundle, following EnergyTag GC Scheme Standard field
+// names where they fit a circuit (amounts in Wh, times as hours since the Unix
+// epoch in UTC).
+export struct GranularCertificate {
+  issuer: Bytes<32>,            // issuing body account (public key)
+  productionDevice: Bytes<32>,  // hash of the production device identifier
+  energySource: EnergySource,   // energy source of the production device
+  productionHour: Uint<32>,     // production period start, hours since epoch
+  bundleQuantityWh: Uint<32>,   // bundle quantity in Wh
+  accountHolder: Bytes<32>,     // current holder (factory public key)
+  bundleSecret: Bytes<32>       // random secret; source of the nullifier
+}
+
+// One certificate slot in a claim. Hours without a certificate carry
+// present = false and a dummy path, so the claim does not reveal which hours
+// were covered.
+export struct CertificateSlot {
+  present: Boolean,
+  certificate: GranularCertificate,
+  path: MerkleTreePath<16, Bytes<32>>
+}
+
+// One attested meter-day: 24 hourly readings for one metering point.
+export struct MeterDay {
+  meteringPoint: Bytes<32>,     // hash of the supply point identifier
+  accountHolder: Bytes<32>,     // factory public key the readings belong to
+  startHour: Uint<32>,          // first hour of the day, hours since epoch
+  loadWh: Vector<24, Uint<32>>, // consumption per hour in Wh
+  salt: Bytes<32>               // random opening
+}
+
+// The public result of a claim. The load curve is not in it.
+export struct ClaimRecord {
+  claimant: Bytes<32>,          // factory pseudonym (public key)
+  startHour: Uint<32>,          // first hour of the claimed day
+  matchBps: Uint<16>,           // matched energy / consumed energy, basis points
+  fullHours: Uint<8>            // hours where consumption was fully matched
+}
+
+// ---------------------------------------------------------------------------
+// Ledger
+// ---------------------------------------------------------------------------
+
+export ledger operator: Bytes<32>;
+export ledger issuers: Set<Bytes<32>>;
+export ledger attestors: Set<Bytes<32>>;
+
+// Certificate and meter-day commitments. Historic trees keep old roots valid,
+// so a proof built a few blocks ago still verifies after new issuance.
+export ledger certificates: HistoricMerkleTree<16, Bytes<32>>;
+export ledger meterDays: HistoricMerkleTree<16, Bytes<32>>;
+
+// Certificate nullifier -> claim id that consumed it.
+export ledger spent: Map<Bytes<32>, Bytes<32>>;
+
+// Claim id (meter-day nullifier) -> public claim record.
+export ledger claims: Map<Bytes<32>, ClaimRecord>;
+
+export ledger certificatesIssued: Counter;
+export ledger meterDaysAttested: Counter;
+export ledger claimsAccepted: Counter;
+
+// ---------------------------------------------------------------------------
+// Witnesses (run on the caller's machine; never trusted)
+// ---------------------------------------------------------------------------
+
+witness callerSecret(): Bytes<32>;
+witness meterDay(): MeterDay;
+witness meterDayPath(leaf: Bytes<32>): MerkleTreePath<16, Bytes<32>>;
+witness certificateSlot(hour: Uint<8>): CertificateSlot;
+
+// ---------------------------------------------------------------------------
+// Derivations (domain separated)
+// ---------------------------------------------------------------------------
+
+export circuit publicKey(sk: Bytes<32>): Bytes<32> {
+  return persistentHash<Vector<2, Bytes<32>>>([pad(32, "hourmark:pk:v1"), sk]);
+}
+
+export circuit certificateLeaf(gc: GranularCertificate): Bytes<32> {
+  return upgradeFromTransient(
+    transientCommit<GranularCertificate>(gc, degradeToTransient(pad(32, "hourmark:gc:v1")))
+  );
+}
+
+export circuit certificateNullifier(gc: GranularCertificate): Bytes<32> {
+  return upgradeFromTransient(
+    transientHash<Vector<2, Bytes<32>>>([pad(32, "hourmark:gc-null:v1"), gc.bundleSecret])
+  );
+}
+
+// Nullifier for an hour with no certificate. A separate domain means a padding
+// value can never equal, and so never burn, a real certificate's nullifier.
+export circuit paddingNullifier(gc: GranularCertificate): Bytes<32> {
+  return upgradeFromTransient(
+    transientHash<Vector<2, Bytes<32>>>([pad(32, "hourmark:pad-null:v1"), gc.bundleSecret])
+  );
+}
+
+// Leaf at index 0 of the certificate tree. Hours with no certificate prove a
+// path to it, so every slot does the same work and looks the same on-chain.
+export circuit emptySlotLeaf(): Bytes<32> {
+  return pad(32, "hourmark:empty-slot:v1");
+}
+
+// Root of a certificate or meter-day path. Exported so off-chain code can check
+// that a (tree index, leaf) pair really is on the ledger before proving.
+export circuit merkleRoot(path: MerkleTreePath<16, Bytes<32>>): MerkleTreeDigest {
+  return merkleTreePathRootNoLeafHash<16>(path);
+}
+
+// RE100 technical criteria: only renewable sources count towards the match.
+export circuit isRenewable(source: EnergySource): Boolean {
+  return source == EnergySource.solar || source == EnergySource.wind ||
+         source == EnergySource.hydro || source == EnergySource.geothermal ||
+         source == EnergySource.biomass;
+}
+
+export circuit meterDayLeaf(md: MeterDay): Bytes<32> {
+  return upgradeFromTransient(
+    transientCommit<MeterDay>(md, degradeToTransient(pad(32, "hourmark:md:v1")))
+  );
+}
+
+export circuit claimId(md: MeterDay): Bytes<32> {
+  return upgradeFromTransient(
+    transientHash<Vector<2, Bytes<32>>>([pad(32, "hourmark:md-null:v1"), md.salt])
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Constructor and registry
+// ---------------------------------------------------------------------------
+
+constructor() {
+  operator = disclose(publicKey(callerSecret()));
+  certificates.insertHash(emptySlotLeaf());
+}
+
+circuit assertOperator(): [] {
+  assert(publicKey(callerSecret()) == operator, "caller is not the operator");
+}
+
+export circuit addIssuer(issuer: Bytes<32>): [] {
+  assertOperator();
+  issuers.insert(disclose(issuer));
+}
+
+export circuit removeIssuer(issuer: Bytes<32>): [] {
+  assertOperator();
+  issuers.remove(disclose(issuer));
+}
+
+export circuit addAttestor(attestor: Bytes<32>): [] {
+  assertOperator();
+  attestors.insert(disclose(attestor));
+}
+
+export circuit removeAttestor(attestor: Bytes<32>): [] {
+  assertOperator();
+  attestors.remove(disclose(attestor));
+}
+
+// ---------------------------------------------------------------------------
+// Issuance and attestation
+// ---------------------------------------------------------------------------
+
+// The issuer computes the commitment inside the proof, so the leaf provably
+// names the registered issuer that created it.
+export circuit issueCertificate(gc: GranularCertificate): [] {
+  const me = publicKey(callerSecret());
+  assert(issuers.member(disclose(me)), "caller is not a registered issuer");
+  assert(gc.issuer == me, "certificate must name the issuing caller");
+  assert(gc.bundleQuantityWh > 0, "bundle quantity must be positive");
+  certificates.insertHash(certificateLeaf(gc));
+  certificatesIssued.increment(1);
+}
+
+// Issue up to 12 bundles in one proof (a registry's hourly batch). Entries at
+// index >= count are ignored; count is public because the tree grows by it.
+export circuit issueCertificateBatch(batch: Vector<12, GranularCertificate>, count: Uint<8>): [] {
+  const me = publicKey(callerSecret());
+  assert(issuers.member(disclose(me)), "caller is not a registered issuer");
+  const n = disclose(count);
+  assert(n > 0 && n <= 12, "batch size must be 1 to 12");
+  for (const i of 0..12) {
+    if (i < n) {
+      const gc = batch[i];
+      assert(gc.issuer == me, "certificate must name the issuing caller");
+      assert(gc.bundleQuantityWh > 0, "bundle quantity must be positive");
+      certificates.insertHash(certificateLeaf(gc));
+    }
+  }
+  certificatesIssued.increment(n);
+}
+
+export circuit attestMeterDay(md: MeterDay): [] {
+  const me = publicKey(callerSecret());
+  assert(attestors.member(disclose(me)), "caller is not a registered attestor");
+  meterDays.insertHash(meterDayLeaf(md));
+  meterDaysAttested.increment(1);
+}
+
+// ---------------------------------------------------------------------------
+// Claim
+// ---------------------------------------------------------------------------
+
+circuit minWh(a: Uint<32>, b: Uint<32>): Uint<32> {
+  return a < b ? a : b;
+}
+
+// Prove one meter-day was matched to matchBps basis points, consuming every
+// certificate used. Public: claimant, startHour, matchBps, fullHours, and 24
+// nullifiers. Private: the 24 readings and every certificate opening.
+export circuit claimDay(startHour: Uint<32>, matchBps: Uint<16>, fullHours: Uint<8>): [] {
+  const sk = callerSecret();
+  const me = publicKey(sk);
+
+  const md = meterDay();
+  assert(md.accountHolder == me, "meter-day belongs to another account");
+  assert(md.startHour == startHour, "meter-day is for another period");
+
+  const mdLeaf = meterDayLeaf(md);
+  const mdPath = meterDayPath(mdLeaf);
+  assert(mdPath.leaf == mdLeaf, "meter-day path is for another leaf");
+  assert(meterDays.checkRoot(disclose(merkleTreePathRootNoLeafHash<16>(mdPath))),
+         "meter-day is not attested");
+
+  const id = disclose(claimId(md));
+  assert(!claims.member(id), "meter-day already claimed");
+
+  const matched = map((hour: Uint<8>, load: Uint<32>): Uint<32> => {
+    const slot = certificateSlot(hour);
+    const gc = slot.certificate;
+    const leaf = certificateLeaf(gc);
+    const root = merkleTreePathRootNoLeafHash<16>(slot.path);
+    assert(certificates.checkRoot(disclose(root)), "certificate path has an unknown root");
+    assert(!slot.present || slot.path.leaf == leaf, "certificate path is for another leaf");
+    assert(!slot.present || gc.accountHolder == me, "certificate belongs to another account");
+    assert(!slot.present || gc.productionHour == (startHour + hour) as Uint<32>,
+           "certificate is for another hour");
+    assert(!slot.present || isRenewable(gc.energySource), "certificate is not from a renewable source");
+    const nul = disclose(slot.present ? certificateNullifier(gc) : paddingNullifier(gc));
+    assert(!spent.member(nul), "certificate already claimed");
+    spent.insert(nul, id);
+    return slot.present ? minWh(load, gc.bundleQuantityWh) : 0 as Uint<32>;
+  }, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
+     md.loadWh);
+
+  const totalLoad = fold((acc: Uint<64>, x: Uint<32>): Uint<64> => (acc + x) as Uint<64>,
+                         0 as Uint<64>, md.loadWh);
+  const totalMatched = fold((acc: Uint<64>, x: Uint<32>): Uint<64> => (acc + x) as Uint<64>,
+                            0 as Uint<64>, matched);
+  const fullFlags = map((m: Uint<32>, load: Uint<32>): Uint<8> => m == load ? 1 as Uint<8> : 0 as Uint<8>,
+                        matched, md.loadWh);
+  const full = fold((acc: Uint<8>, x: Uint<8>): Uint<8> => (acc + x) as Uint<8>, 0 as Uint<8>, fullFlags);
+
+  assert(totalLoad > 0, "meter-day has no consumption");
+  assert(matchBps <= 10000, "match is above 100%");
+  assert((matchBps as Uint<64>) * totalLoad <= totalMatched * 10000, "match is overstated");
+  assert(totalMatched * 10000 < ((matchBps as Uint<64>) + 1) * totalLoad, "match is understated");
+  assert(full == fullHours, "full-hour count is wrong");
+
+  claims.insert(id, ClaimRecord {
+    claimant: disclose(me),
+    startHour: disclose(startHour),
+    matchBps: disclose(matchBps),
+    fullHours: disclose(fullHours)
+  });
+  claimsAccepted.increment(1);
+}
