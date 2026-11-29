@@ -49,7 +49,8 @@ by the contract: `certificate already claimed`.
 ### Try it
 - No-wallet browser demo: play all four parties, then try six ways to cheat (inflate the
   figure, invent a certificate, move one to another hour, use another buyer's, count a gas-fired
-  one, claim twice). The contract refuses each with its own message. TODO hosted link
+  one, claim twice). The contract refuses each with its own message.
+  https://hourmark-one.vercel.app/#/demo
 - Every step proved and accepted on Midnight Preview, a public network; transaction hashes in
   the README, and the demo page reads the contract's ledger live from the Preview indexer.
 - Audit the real Preview claim yourself: the page checks the factory's audit file against the
@@ -140,8 +141,8 @@ Midnight, Compact, Midnight.js, TypeScript, React, Vite, Vitest, Node.js, Docker
 
 | Field | Value |
 |---|---|
-| GitHub (public, topic `midnightntwrk`, Apache-2.0) | TODO after the owner makes the repo public |
-| Demo (hosted) | TODO after the owner approves hosting |
+| GitHub (public, topic `midnightntwrk`, Apache-2.0) | https://github.com/let-the-dreamers-rise/hourly-power-proof |
+| Demo (hosted) | https://hourmark-one.vercel.app (story page and live Preview evidence); no-wallet demo at https://hourmark-one.vercel.app/#/demo |
 | Demo video | TODO after the owner approves the YouTube upload |
 | Slide deck | https://claude.ai/artifact/CSfQLCZkzdk6NhbrQzSEyG (private until the owner shares it from its Share menu; it can also be exported as PDF or .pptx) |
 | Contract address and transactions | Midnight Preview `644c2efbab3ec19f1c7c9f958d8642394b5d013278c0e721fb9a0446fdcea331`; README, section "On-chain evidence" |
@@ -153,7 +154,8 @@ Midnight, Compact, Midnight.js, TypeScript, React, Vite, Vitest, Node.js, Docker
 
 ## Before pressing Submit (owner only)
 
-- [ ] Repo public, topic `midnightntwrk` added, LICENSE is Apache-2.0
+- [x] Repo public, topic `midnightntwrk` added, LICENSE is Apache-2.0 (GitHub detects Apache License 2.0)
+- [x] Hosted demo opens without sign-in (checked: live Preview read, audit verifies, all six cheats refused)
 - [x] Public-network transaction hashes in the README (Midnight Preview)
 - [ ] Video and deck links open without sign-in
 - [ ] Every number in this file matches the README and the app

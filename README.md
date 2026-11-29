@@ -16,7 +16,7 @@ so everywhere it appears.
 
 | | |
 |---|---|
-| Try it | Browser demo, no wallet: `pnpm install && pnpm --filter @hourmark/web dev`, then open http://localhost:5199/#/demo (hosted link: see SUBMISSION.md) |
+| Try it | Browser demo, no wallet: https://hourmark-one.vercel.app/#/demo (story and live evidence: https://hourmark-one.vercel.app). Locally: `pnpm install && pnpm --filter @hourmark/web dev`, then open http://localhost:5199/#/demo |
 | Contract | [`contract/src/hourmark.compact`](contract/src/hourmark.compact), Compact 0.28, compiler 0.36.1 |
 | On chain | [Evidence](#on-chain-evidence): every step proved and accepted on Midnight Preview, a public network, with transaction hashes |
 | Audit it yourself | The audit files for both Preview claims are published; the web page and `hourmark audit` check them against the live ledger, no wallet needed ([how](#audit-a-real-claim-yourself)) |

@@ -2,7 +2,7 @@
 
 **工場の電力が「1時間ごとに」再エネだったことを、負荷曲線を公開せずに証明する。**
 
-English: [README.md](README.md)
+English: [README.md](README.md) ・ デモ: https://hourmark-one.vercel.app
 
 Hourmark は Midnight 上のコントラクト、SDK、CLI、ブラウザアプリです。工場は、1日の電力使用の各時間が
 同じ時間に発行された再エネ証書でマッチされたこと、そしてどの証書も二重に数えられていないことを
@@ -103,18 +103,23 @@ pnpm --filter @hourmark/cli hourmark --network preview audit ../deployments/prev
 
 ## 試し方
 
+ウォレット不要のデモ: https://hourmark-one.vercel.app/#/demo
+（解説と Preview の実データ: https://hourmark-one.vercel.app）
+
+ローカルで動かす場合:
+
 ```bash
 pnpm install
 pnpm --filter @hourmark/web dev     # http://localhost:5199、ウォレット不要のデモは /#/demo
 ```
 
-デモでは4者すべてを操作し、不正を6通り試せます（数字の水増し、証書の捧造、別の時間への移動、
+デモでは4者すべてを操作し、不正を6通り試せます（数字の水増し、証書の捏造、別の時間への移動、
 他社の証書の使用、ガス火力由来の証書、二重主張）。コントラクトはそれぞれを固有のメッセージで拒否します。
 
 ## 信頼モデルと制約
 
 - 証書登録機関は正しく発行し、計量データ提供者は実際の計量値を証明する、という前提です。
-  Hourmark は壊れたメーターを正しくはしません。防ぐのは、工場による計量値の改ざん、証書の捧造、
+  Hourmark は壊れたメーターを正しくはしません。防ぐのは、工場による計量値の改ざん、証書の捏造、
   時間の付け替え、他者の証書や化石由来証書の使用、そして二重計上です。
 - 1件の主張では1時間につき証書1枚まで（最大のものを使用）。
 - 登録機関を削除しても、削除前に発行された証書は主張に使えます。
