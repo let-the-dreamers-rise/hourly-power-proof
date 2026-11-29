@@ -1,0 +1,129 @@
+/* The 24-hour chart. */
+
+.chart-scroll {
+  overflow-x: auto;
+}
+
+.hour-chart {
+  display: block;
+  width: 100%;
+  min-width: 560px;
+  height: auto;
+  overflow: visible;
+}
+
+.hour-chart .grid line {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.hour-chart text {
+  fill: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.hour-chart .bar-matched {
+  fill: var(--solar);
+}
+
+.hour-chart .bar-unmatched {
+  fill: var(--unmatched);
+}
+
+.hour-chart .bar-surplus {
+  fill: var(--solar-soft);
+  stroke: var(--solar);
+  stroke-width: 1;
+}
+
+.hour-chart .break {
+  stroke: var(--surface);
+  stroke-width: 2.5;
+}
+
+.hour-chart .over-label {
+  fill: var(--solar-ink);
+  font-size: 10px;
+}
+
+.hour-chart .full-dot {
+  fill: var(--proof);
+}
+
+.hour-chart rect {
+  transition: y var(--duration) var(--ease-out), height var(--duration) var(--ease-out);
+}
+
+.hour-chart .col:hover rect {
+  filter: brightness(0.92);
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.chart-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.swatch.matched {
+  background: var(--solar);
+}
+
+.swatch.unmatched {
+  background: var(--unmatched);
+}
+
+.swatch.surplus {
+  background: var(--solar-soft);
+  box-shadow: inset 0 0 0 1px var(--solar);
+}
+
+.swatch.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--proof);
+}
+
+.hour-table {
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.hour-table summary,
+.held-list summary,
+.event-log summary {
+  cursor: pointer;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.hour-table table {
+  margin-top: var(--space-2);
+}
+
+.hour-table th,
+.hour-table td {
+  padding: var(--space-1) var(--space-3);
+}

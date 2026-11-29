@@ -1,0 +1,76 @@
+/* Design tokens. Values are documented in brand.md at the repository root. */
+:root {
+  color-scheme: light dark;
+
+  --paper: #f6f4ef;
+  --surface: #ffffff;
+  --surface-2: #efece4;
+  --ink: #0f1b2d;
+  --ink-2: #2a3748;
+  --muted: #566173;
+  --line: #d9d4c7;
+  --line-strong: #b9b2a2;
+  --solar: #b87708;
+  --solar-soft: #f2ddb0;
+  --solar-ink: #7a4d00;
+  --unmatched: #7d8796;
+  --proof: #1c7a50;
+  --proof-soft: #dcefe4;
+  --refuse: #b3381f;
+  --refuse-soft: #f8e1da;
+  --focus: #1f5fd1;
+  --on-ink: #f6f4ef;
+
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-display: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
+  --text-figure: clamp(3rem, 2rem + 4.5vw, 5.5rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  --radius-sm: 6px;
+  --radius: 8px;
+  --container: 1200px;
+  --gutter: clamp(1rem, 0.5rem + 2vw, 2rem);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration: 200ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0c1420;
+    --surface: #121d2c;
+    --surface-2: #182536;
+    --ink: #e9edf3;
+    --ink-2: #c9d1dc;
+    --muted: #9da9b9;
+    --line: #26354a;
+    --line-strong: #3a4b63;
+    --solar: #e5a93a;
+    --solar-soft: #4a3814;
+    --solar-ink: #f2c46b;
+    --unmatched: #5e6b7d;
+    --proof: #45c08a;
+    --proof-soft: #12352a;
+    --refuse: #f07b63;
+    --refuse-soft: #3d1d17;
+    --focus: #7fa8ff;
+    --on-ink: #0c1420;
+  }
+}
