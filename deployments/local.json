@@ -1,0 +1,120 @@
+{
+  "network": "local",
+  "contractAddress": "2a035d6cf507c7f7b146d3cb74711ec49008edb0dd4c31158395b0c652249153",
+  "publicKeys": {
+    "operator": "1ef25ddbee0eccf6eeb708a66a39ac5f8ab11865bb6a367ea0f31f48bbcd270d",
+    "issuer": "c6d5ca69853347ba165b5592125ab733a92030ed2f83778ee47fbba7cc7e8b85",
+    "attestor": "0e374cbffa3fd8a88a01470244566249dfe46e401e8bd298d1e065ba8e6d7b80",
+    "factory": "5ea9e0533414809a8fc217c358685b9ead777e78482e6c10bd709789292321a7"
+  },
+  "transactions": [
+    {
+      "circuit": "deploy",
+      "txId": "00e498fd4165097e22d5545e519b95aaf98319624b9e3e44b4eec4578c035fb4c0",
+      "txHash": "73c5a0488122faecd6e57ed951a31fd5603d12ccc6c6a246e42292df0cd5c1b6",
+      "blockHeight": 120,
+      "blockHash": "0fcd1cabdb250819a1c766809213bafa9ff3ae3424927d2d1c13ade2d8efde21",
+      "at": "2026-11-25T20:20:39.340Z"
+    },
+    {
+      "circuit": "addIssuer",
+      "txId": "003176110f2c9a02e93e40c5e2e3be806cde0bfd75b8a7d0c9feee9a7ef8e35b0d",
+      "txHash": "15f9bb867b976906c4707e2f8453b189f4eaae1992a7bf73a44153081e00adfd",
+      "blockHeight": 124,
+      "blockHash": "073b20f7b86ab42af990a3edb8700c18d35c536680890077b8e4f4efc49d34f2",
+      "at": "2026-11-25T20:21:02.267Z"
+    },
+    {
+      "circuit": "addAttestor",
+      "txId": "004be4be87a5885e589f64756f9523f3deb7edbb89dae0e47b09be8664256f0172",
+      "txHash": "ef0aff58b09b2bb41a3524599292798396cfa204f4a874f9cce2e1ad738a5d0a",
+      "blockHeight": 128,
+      "blockHash": "de3a5b53790403a2d9944bb3bf5c62ba61330fffb984ca4f505b175255788343",
+      "at": "2026-11-25T20:21:26.644Z"
+    },
+    {
+      "circuit": "issueCertificateBatch",
+      "txId": "0033d7e73bc5f6ef862487277bc5d1d07276e79d438652bd16ceaffa6e7e6a7b15",
+      "txHash": "c99c256d8f14c4ac3716a7876de0fa5d04a04f0efc8fe97d981797ae7d8aef8b",
+      "blockHeight": 133,
+      "blockHash": "f5b614449f7ccdbeb6fce652594c58f118fbe32b1455bff50905c0ef8ef27c98",
+      "at": "2026-11-25T20:21:56.216Z"
+    },
+    {
+      "circuit": "attestMeterDay",
+      "txId": "00744d5b3b1141b204b1a1a0ce0d1b3e1a0ba418046e80dc190799f25b38df78b5",
+      "txHash": "0bf4b379b90da331afcd8f77bc9ab7a6a5ee5757422e81b312e2b8db8a1a6220",
+      "blockHeight": 137,
+      "blockHash": "ad7644c6f0249a5f54069f395f388c0bcc4ae48c62dc8e82ca78bd5f8f2adbfa",
+      "at": "2026-11-25T20:22:20.596Z"
+    },
+    {
+      "circuit": "claimDay",
+      "txId": "000e1c052294a318ee08398f9e9fbed3cea976404b38b8b879cac826bf11fc97ee",
+      "txHash": "86a23f6fa35e4fe66209ca2ceb97b89678137efcfbd8b224678941301a091e07",
+      "blockHeight": 147,
+      "blockHash": "4ef0febce61063275099d4c8b263bf8aeef5b53278f470aafb37f268c69a3597",
+      "at": "2026-11-25T20:23:20.970Z"
+    },
+    {
+      "circuit": "issueCertificateBatch",
+      "txId": "0040c8e228d6d57c40e786f4ce19f563033b264f351dc6832006ecd704d8eac305",
+      "txHash": "50912827d072abf5474464f1c79e888ee874b54f164e33c5febaebf887fbd29b",
+      "blockHeight": 151,
+      "blockHash": "37b177e4fd40b417e94adb936bf969690eb84de311b44520c9614568f7550698",
+      "at": "2026-11-25T20:23:44.022Z"
+    },
+    {
+      "circuit": "attestMeterDay",
+      "txId": "00fea53230514b23f3972893adce9c9d10079166c62d46c8e6d9efb78788cdec56",
+      "txHash": "58e62cb50909e417c6d880e6bf57397160d1b987a8de0b6c2319173705f4782b",
+      "blockHeight": 155,
+      "blockHash": "98c9cb018a5625f2cb8ac1c4acf37cd36e293b49f081dca19324041f0a2b9cfe",
+      "at": "2026-11-25T20:24:08.296Z"
+    },
+    {
+      "circuit": "claimDay",
+      "txId": "00f34a2021ab6ec47265541df6b39e127d2962e0db445064ecffbb1d575fe32b1d",
+      "txHash": "c82aaba7edddd9069382d7e9fbb13914f8a46953a6db4c2a296468995f65c21b",
+      "blockHeight": 162,
+      "blockHash": "ea1bdda0a9e9f4f1437353f40b73730edac94ccbcc7079aee59ad8a224b5f237",
+      "at": "2026-11-25T20:24:51.657Z"
+    },
+    {
+      "circuit": "attestMeterDay",
+      "txId": "0001ed069a70991534ea9c3d805fa2827231edf5e995c144aa1f9c96068ef66e4c",
+      "txHash": "f7ca9a6e59e18e929147168b3faee7fe64ae8b276cf3b04073746d7bf7c219fd",
+      "blockHeight": 166,
+      "blockHash": "ff88c1f63fe165e851da579b62280da0d0f3c1251feae341dd410bef332a8ba2",
+      "at": "2026-11-25T20:25:16.927Z"
+    }
+  ],
+  "claims": [
+    {
+      "date": "2026-11-16",
+      "claimId": "16222c2e89c6366f4be8809f46d506ce7571cfdfd4f9a601074e1060e125a700",
+      "matchBps": 4478,
+      "fullHours": 7,
+      "txHash": "86a23f6fa35e4fe66209ca2ceb97b89678137efcfbd8b224678941301a091e07",
+      "blockHeight": 147
+    },
+    {
+      "date": "2026-11-17",
+      "claimId": "132f6cac5e03ab8f86ce5439fd05f79f62f13157daae53c5f44581985de2bd00",
+      "matchBps": 961,
+      "fullHours": 0,
+      "txHash": "c82aaba7edddd9069382d7e9fbb13914f8a46953a6db4c2a296468995f65c21b",
+      "blockHeight": 162
+    }
+  ],
+  "dataNotice": {
+    "grid": "TEPCO Power Grid area supply-demand results, 2026-11-16..22 (data/tepco)",
+    "factory": "SYNTHETIC factory load generated for the Hourmark demo; not measured data from any real site.",
+    "certificates": "Demo issuance; quantities follow TEPCO-area solar output scaled to a hypothetical PPA."
+  },
+  "doubleClaimAttempt": {
+    "date": "2026-11-16",
+    "refused": true,
+    "message": "failed assert: certificate already claimed"
+  }
+}

@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "contractAddress": "644c2efbab3ec19f1c7c9f958d8642394b5d013278c0e721fb9a0446fdcea331",
+  "claimId": "d2439f43f3f8f805f899c72c0d577e4a2fd04d66c91c8c9351249f1847cfb600",
+  "meterDay": {
+    "meteringPoint": {
+      "$bytes": "b16e368a8dbcca49000c11e23ced04a232bacf3af9227e34473af8af2f3cdd86"
+    },
+    "accountHolder": {
+      "$bytes": "7c634dfe9f753b26bc7e3b63e181096b33d71bdc3b6d0dca36f87b647eefbd93"
+    },
+    "startHour": "498543",
+    "loadWh": [
+      "608000",
+      "618000",
+      "627500",
+      "613000",
+      "635500",
+      "619000",
+      "2512000",
+      "2456500",
+      "2560000",
+      "2502000",
+      "2518000",
+      "2504500",
+      "2074000",
+      "2490500",
+      "2552000",
+      "2472000",
+      "2510500",
+      "2542500",
+      "2472000",
+      "2492000",
+      "2527000",
+      "2516000",
+      "607000",
+      "622500"
+    ],
+    "salt": {
+      "$bytes": "b90c3925fe95c16d3e34ff720dc2a6b2a286d7576435a2ac8d19ac51832f2e48"
+    }
+  },
+  "meterDayIndex": "0",
+  "certificates": [
+    {
+      "bundleId": "DEMO-GC-2026-11-16-0600",
+      "certificate": {
+        "issuer": {
+          "$bytes": "8f0c5caba3a245ece16dda2c4f9e96d10e5de2b44c7c9061f5653da9ab396286"
+        },
+        "productionDevice": {
+          "$bytes": "cc2d41fff4f814040e25f99fe2ae159d1a32e8131818d0b8491abce86aa216c2"
+        },
+        "energySource": 0,
+        "productionHour": "498549",
+        "bundleQuantityWh": "46146",
+        "accountHolder": {
+          "$bytes": "7c634dfe9f753b26bc7e3b63e181096b33d71bdc3b6d0dca36f87b647eefbd93"
+        },
+        "bundleSecret": {
+          "$bytes": "e30fd6df431f8f5b00a620e7062228ab34c257b4d929f008c9aa28d4d6fffc7d"
+        }
+      },
+      "treeIndex": "1"
+    },
+    {
+      "bundleId": "DEMO-GC-2026-11-16-0700",
+      "certificate": {
+        "issuer": {
+          "$bytes": "8f0c5caba3a245ece16dda2c4f9e96d10e5de2b44c7c9061f5653da9ab396286"
+        },
+        "productionDevice": {
+          "$bytes": "cc2d41fff4f814040e25f99fe2ae159d1a32e8131818d0b8491abce86aa216c2"
+        },
+        "energySource": 0,
+        "productionHour": "498550",
+        "bundleQuantityWh": "1433731",
+        "accountHolder": {
+          "$bytes": "7c634dfe9f753b26bc7e3b63e181096b33d71bdc3b6d0dca36f87b647eefbd93"
+        },
+        "bundleSecret": {
+          "$bytes": "c61eb510718ed7d2d51f30da49a76c0f8d718f9d2f5ef59c2f93e55f1af304fd"
+        }
+      },
+      "treeIndex": "2"
+    },
+    {
+      "bundleId": "DEMO-GC-2026-11-16-0800",
+      "certificate": {
+        "issuer": {
+          "$bytes": "8f0c5caba3a245ece16dda2c4f9e96d10e5de2b44c7c9061f5653da9ab396286"
+        },
+        "productionDevice": {
+          "$bytes": "cc2d41fff4f814040e25f99fe2ae159d1a32e8131818d0b8491abce86aa216c2"
+        },
+        "energySource": 0,
+        "productionHour": "498551",
+        "bundleQuantityWh": "3736698",
+        "accountHolder": {
+          "$bytes": "7c634dfe9f753b26bc7e3b63e181096b33d71bdc3b6d0dca36f87b647eefbd93"
+        },
+        "bundleSecret": {
+          "$bytes": "f1f867f195884a45ae43f6b76e73a71276351c924efc356608d8d87a93eb768e"
+        }
+      },
+      "treeIndex": "3"
+    },
+    {
+      "bundleId": "DEMO-GC-2026-11-16-0900",
+      "certificate": {
+        "issuer": {
+          "$bytes": "8f0c5caba3a245ece16dda2c4f9e96d10e5de2b44c7c9061f5653da9ab396286"
+        },
+        "productionDevice": {
+          "$bytes": "cc2d41fff4f814040e25f99fe2ae159d1a32e8131818d0b8491abce86aa216c2"
+        },
+        "energySource": 0,
+        "productionHour": "498552",
+        "bundleQuantityWh": "5886134",
+        "accountHolder": {
+          "$bytes": "7c634dfe9f753b26bc7e3b63e181096b33d71bdc3b6d0dca36f87b647eefbd93"
+        },
+        "bundleSecret": {
+          "$bytes": "0a45ccd9bd46baa28852002aa6516286f631ff2951ffb6fbf47461d38616a966"
+        }
+      },
+      "treeIndex": "4"
+    },
+    {
+      "bundleId": "DEMO-GC-2026-11-16-1000",
+      "certificate": {
+        "issuer": {
+          "$bytes": "8f0c5caba3a245ece16dda2c4f9e96d10e5de2b44c7c9061f5653da9ab396286"
+        },
+        "productionDevice": {
+          "$bytes": "cc2d41fff4f814040e25f99fe2ae159d1a32e8131818d0b8491abce86aa216c2"
+        },
+        "energySource": 0,
+        "productionHour": "498553",
+        "bundleQuantityWh": "7148921",
+        "accountHolder": {
+          "$bytes": "7c634dfe9f753b26bc7e3b63e181096b33d71bdc3b6d0dca36f87b647eefbd93"
+        },
+        "bundleSecret": {
+          "$bytes": "dc9bf957df03d5d811f3c0b49b5c48bf973d757820dc22b4ca20ea65a7b71261"
+        }
+      },
+      "treeIndex": "5"
+    },
+    {
+      "bundleId": "DEMO-GC-2026-11-16-1100",
+      "certificate": {
+        "issuer": {
+          "$bytes": "8f0c5caba3a245ece16dda2c4f9e96d10e5de2b44c7c9061f5653da9ab396286"
+        },
+        "productionDevice": {
+          "$bytes": "cc2d41fff4f814040e25f99fe2ae159d1a32e8131818d0b8491abce86aa216c2"
+        },
+        "energySource": 0,
+        "productionHour": "498554",
+        "bundleQuantityWh": "7546825",
+        "accountHolder": {
+          "$bytes": "7c634dfe9f753b26bc7e3b63e181096b33d71bdc3b6d0dca36f87b647eefbd93"
+        },
+        "bundleSecret": {
+          "$bytes": "3edc8a01f3b27925a1c75387a6ce4e4c0e684478c6563b831ad2f5a1182e2c9b"
+        }
+      },
+      "treeIndex": "6"
+    },
+    {
+      "bundleId": "DEMO-GC-2026-11-16-1200",
+      "certificate": {
+        "issuer": {
+          "$bytes": "8f0c5caba3a245ece16dda2c4f9e96d10e5de2b44c7c9061f5653da9ab396286"
+        },
+        "productionDevice": {
+          "$bytes": "cc2d41fff4f814040e25f99fe2ae159d1a32e8131818d0b8491abce86aa216c2"
+        },
+        "energySource": 0,
+        "productionHour": "498555",
+        "bundleQuantityWh": "7045889",
+        "accountHolder": {
+          "$bytes": "7c634dfe9f753b26bc7e3b63e181096b33d71bdc3b6d0dca36f87b647eefbd93"
+        },
+        "bundleSecret": {
+          "$bytes": "f56f6a1cde0331aa0499aa072e1162137516488e947cfd7a5904767903a3c913"
+        }
+      },
+      "treeIndex": "7"
+    },
+    {
+      "bundleId": "DEMO-GC-2026-11-16-1300",
+      "certificate": {
+        "issuer": {
+          "$bytes": "8f0c5caba3a245ece16dda2c4f9e96d10e5de2b44c7c9061f5653da9ab396286"
+        },
+        "productionDevice": {
+          "$bytes": "cc2d41fff4f814040e25f99fe2ae159d1a32e8131818d0b8491abce86aa216c2"
+        },
+        "energySource": 0,
+        "productionHour": "498556",
+        "bundleQuantityWh": "5492874",
+        "accountHolder": {
+          "$bytes": "7c634dfe9f753b26bc7e3b63e181096b33d71bdc3b6d0dca36f87b647eefbd93"
+        },
+        "bundleSecret": {
+          "$bytes": "ced4702a8d4d5749dfaf6e2a9b04fabd888b9ac907b57b463562ebd32ef3fe91"
+        }
+      },
+      "treeIndex": "8"
+    },
+    {
+      "bundleId": "DEMO-GC-2026-11-16-1400",
+      "certificate": {
+        "issuer": {
+          "$bytes": "8f0c5caba3a245ece16dda2c4f9e96d10e5de2b44c7c9061f5653da9ab396286"
+        },
+        "productionDevice": {
+          "$bytes": "cc2d41fff4f814040e25f99fe2ae159d1a32e8131818d0b8491abce86aa216c2"
+        },
+        "energySource": 0,
+        "productionHour": "498557",
+        "bundleQuantityWh": "3461561",
+        "accountHolder": {
+          "$bytes": "7c634dfe9f753b26bc7e3b63e181096b33d71bdc3b6d0dca36f87b647eefbd93"
+        },
+        "bundleSecret": {
+          "$bytes": "1e14a4763aea7eb5253980e3bac15741c4ca3b8e2b4f882c4bc4a1e3beb45216"
+        }
+      },
+      "treeIndex": "9"
+    },
+    {
+      "bundleId": "DEMO-GC-2026-11-16-1500",
+      "certificate": {
+        "issuer": {
+          "$bytes": "8f0c5caba3a245ece16dda2c4f9e96d10e5de2b44c7c9061f5653da9ab396286"
+        },
+        "productionDevice": {
+          "$bytes": "cc2d41fff4f814040e25f99fe2ae159d1a32e8131818d0b8491abce86aa216c2"
+        },
+        "energySource": 0,
+        "productionHour": "498558",
+        "bundleQuantityWh": "1230861",
+        "accountHolder": {
+          "$bytes": "7c634dfe9f753b26bc7e3b63e181096b33d71bdc3b6d0dca36f87b647eefbd93"
+        },
+        "bundleSecret": {
+          "$bytes": "0c235959ec3b50028da950697e1f11d3b83102ce0d56cff6979bb1e7bac41d60"
+        }
+      },
+      "treeIndex": "10"
+    },
+    {
+      "bundleId": "DEMO-GC-2026-11-16-1600",
+      "certificate": {
+        "issuer": {
+          "$bytes": "8f0c5caba3a245ece16dda2c4f9e96d10e5de2b44c7c9061f5653da9ab396286"
+        },
+        "productionDevice": {
+          "$bytes": "cc2d41fff4f814040e25f99fe2ae159d1a32e8131818d0b8491abce86aa216c2"
+        },
+        "energySource": 0,
+        "productionHour": "498559",
+        "bundleQuantityWh": "86488",
+        "accountHolder": {
+          "$bytes": "7c634dfe9f753b26bc7e3b63e181096b33d71bdc3b6d0dca36f87b647eefbd93"
+        },
+        "bundleSecret": {
+          "$bytes": "bd7df642a755caf764877732ee187a644638b8fdfe275534c491e66ab027973c"
+        }
+      },
+      "treeIndex": "11"
+    }
+  ]
+}
