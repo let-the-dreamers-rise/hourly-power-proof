@@ -1,0 +1,45 @@
+{
+  "name": "@hourmark/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Operate Hourmark on a Midnight network: deploy, register, issue, attest, claim, audit.",
+  "bin": {
+    "hourmark": "./src/cli.ts"
+  },
+  "scripts": {
+    "hourmark": "tsx src/cli.ts",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@hourmark/contract": "workspace:*",
+    "@hourmark/demo": "workspace:*",
+    "@hourmark/sdk": "workspace:*",
+    "@midnight-ntwrk/compact-runtime": "0.21.0",
+    "@midnight-ntwrk/midnight-js-contracts": "5.0.1",
+    "@midnight-ntwrk/midnight-js-http-client-proof-provider": "5.0.1",
+    "@midnight-ntwrk/midnight-js-indexer-public-data-provider": "5.0.1",
+    "@midnight-ntwrk/midnight-js-level-private-state-provider": "5.0.1",
+    "@midnight-ntwrk/midnight-js-node-zk-config-provider": "5.0.1",
+    "@midnight-ntwrk/midnight-js-protocol": "5.0.1",
+    "@midnight-ntwrk/midnight-js-types": "5.0.1",
+    "@midnight-ntwrk/midnight-js-utils": "5.0.1",
+    "@midnight-ntwrk/testkit-js": "5.0.1",
+    "@midnightntwrk/wallet-sdk": "2.0.1",
+    "commander": "14.0.2",
+    "pino": "10.4.0",
+    "rxjs": "7.8.2",
+    "ws": "8.20.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.1",
+    "@types/ws": "8.18.1",
+    "@vitest/coverage-v8": "4.1.0",
+    "tsx": "4.23.15",
+    "typescript": "6.0.2",
+    "vitest": "4.1.0"
+  }
+}
