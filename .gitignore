@@ -1,0 +1,25 @@
+node_modules/
+dist/
+coverage/
+.toolcache/
+*.log
+.DS_Store
+
+# secrets and local state: never commit
+.env
+.env.*
+!.env.example
+secrets/
+*.seed
+midnight-level-db/
+.private-state/
+.hourmark/
+.states/
+logs/
+
+# compiler output: proving keys are large and reproducible from source
+contract/src/managed/*/keys/
+web/public/zk/
+
+# editor and agent config
+.claude/

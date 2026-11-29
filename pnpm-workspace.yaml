@@ -1,0 +1,6 @@
+packages:
+  - contract
+  - sdk
+  - demo
+  - cli
+  - web

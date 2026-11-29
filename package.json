@@ -1,0 +1,26 @@
+{
+  "name": "hourmark",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Hourly clean-power claims on Midnight: prove every hour was matched by renewable certificates without publishing the load curve.",
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "compact": "pnpm --filter @hourmark/contract compact",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "test:coverage": "pnpm -r test:coverage",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.1",
+    "tsx": "4.23.15",
+    "typescript": "6.0.2",
+    "vitest": "4.1.0",
+    "@vitest/coverage-v8": "4.1.0"
+  }
+}
