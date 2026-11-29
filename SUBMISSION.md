@@ -81,7 +81,7 @@ Hourmark is new in Wave 3. Built this wave:
 - Compact contract `hourmark.compact`: issuer and attestor registry, single and batch (12)
   certificate issuance, meter-day attestation, and the 24-hour `claimDay` circuit with
   nullifiers, padding slots and an exact floor match check.
-- 149 tests across five packages (contract 43, SDK 27, demo 8, CLI 24, web 47), 95-100% statement
+- 171 tests across five packages (contract 43, SDK 27, demo 8, CLI 24, web 69), 95-100% statement
   coverage, including dishonest-prover attacks and property cases. CI on every push.
 - `@hourmark/sdk`: EnergyTag-style GC bundle import/export, smart-meter CSV parsing (exact),
   claim planning, off-chain preflight with the circuit's checks, audit packages and verification.
@@ -95,7 +95,9 @@ Hourmark is new in Wave 3. Built this wave:
 - Public-network wallet sync that finishes: a no-op transaction history (testkit-js keeps every
   wallet transaction in memory), a 90-minute overall sync limit instead of a 90-second idle one,
   and progress every 30 seconds. First Preview sync about 14 minutes, heap under 250 MB.
-- Web app: the story page with real TEPCO data, and the no-wallet demo running the compiled
+- Web app: a scroll-driven story page where scrolling runs the day round a 24-hour ring and the
+  week falls from 100% by volume to 40.59% hour by hour, a before-and-after slider, a pinned
+  four-party walkthrough, a contract-size playground on real TEPCO data, and the no-wallet demo running the compiled
   circuits in the browser, with a split view of the factory's private device and the public
   ledger, six cheating attempts and an auditor view.
 - A live ledger panel: the page reads the deployed contract's state from the network's indexer

@@ -20,7 +20,7 @@ so everywhere it appears.
 | Contract | [`contract/src/hourmark.compact`](contract/src/hourmark.compact), Compact 0.28, compiler 0.36.1 |
 | On chain | [Evidence](#on-chain-evidence): every step proved and accepted on Midnight Preview, a public network, with transaction hashes |
 | Audit it yourself | The audit files for both Preview claims are published; the web page and `hourmark audit` check them against the live ledger, no wallet needed ([how](#audit-a-real-claim-yourself)) |
-| Tests | 149 tests across five packages, 95-100% statement coverage; see [Tests](#tests) |
+| Tests | 171 tests across five packages, 95-100% statement coverage; see [Tests](#tests) |
 | License | Apache-2.0 |
 
 ## The problem
@@ -229,7 +229,7 @@ wallet cannot build the transaction.
 | [`sdk/`](sdk/) | `@hourmark/sdk`: EnergyTag-style GC bundle import and export, meter CSV parsing (30-minute or hourly, exact decimals), hourly matching, `planClaim`, `preflightClaim`, audit packages and `verifyAuditPackage` |
 | [`cli/`](cli/) | `hourmark` CLI over Midnight.js 5: `init-wallet`, `wallet`, `demo`, `status`, `audit`, `keys` |
 | [`demo/`](demo/) | `@hourmark/demo`: the scenario and data shared by the CLI and the browser |
-| [`web/`](web/) | React app: the story page and the no-wallet demo with six cheating attempts |
+| [`web/`](web/) | React app: the story page (scroll-driven, GSAP; every figure computed from the demo week or the Preview run record) and the no-wallet demo with six cheating attempts |
 | [`data/tepco/`](data/tepco/) | TEPCO Power Grid area supply-demand results, 16-22 Nov 2026, unchanged, with provenance |
 | [`infra/compose.yml`](infra/compose.yml) | Local Midnight network on non-default ports |
 | [`deployments/`](deployments/) | Public records of each run |
@@ -324,7 +324,7 @@ the party being audited.
 | sdk | 27 | GC and meter adapters, exact kWh parsing, planning, preflight, audit export and verification, tampered packages, the audit-file schema (bounds, duplicates, unknown keys, size, files written while a library had patched `BigInt.prototype.toJSON`), the audited contract address |
 | demo | 8 | TEPCO extract shape, synthetic plant, the week's volume-vs-hourly story |
 | cli | 24 | Local state round trip (owner-only files), public records without secrets, network config, token redaction, wallet env files, wallet configuration parity with testkit-js (minus the history store), sync progress reporting, the audit target never taken from the package |
-| web | 47 | The browser engine with real circuits, all six cheating attempts refused with the contract's own message, ledger view, React hooks, formatting, the live ledger read (decoding real captured contract states, untrusted indexer replies, timeouts, a newer read winning over a late one, abort on unmount), and the audit card: both published Preview packages verified against the state captured from the public Preview indexer, an altered package and a wrong contract failing, stale results cleared after a new read |
+| web | 69 | The story page's figures recomputed with the circuit's rule (the playground at 1x reproduces 100.00% and 40.59%, Monday reproduces the Preview claim's 44.78%), every section with reduced motion and with motion on, the browser engine with real circuits, all six cheating attempts refused with the contract's own message, ledger view, React hooks, formatting, the live ledger read (decoding real captured contract states, untrusted indexer replies, timeouts, a newer read winning over a late one, abort on unmount), and the audit card: both published Preview packages verified against the state captured from the public Preview indexer, an altered package and a wrong contract failing, stale results cleared after a new read |
 
 Every package enforces 80% coverage. CI runs typecheck, tests with coverage and the web build on
 every push.
