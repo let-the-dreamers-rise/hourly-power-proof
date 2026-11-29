@@ -35,6 +35,8 @@ auditor check passed. Neither is decoration.
 - IBM Plex Sans 400, 500, 600 for text. Headings 600 with slight negative tracking.
 - IBM Plex Mono 400, 500 for every figure, hash, key and hour label, with
   tabular numerals so columns line up.
+- Instrument Sans (variable, self-hosted) 600 for headings and display figures,
+  tight tracking.
 - Body 16 px, line height 1.55, measure at most 68 characters.
 
 ## Voice
@@ -48,5 +50,21 @@ auditor check passed. Neither is decoration.
 
 - Radius 8 px for cards, 6 px for buttons and chips.
 - 1 px borders, no shadows except overlays.
-- Motion: 150-250 ms ease-out on state changes only; nothing moves under
-  `prefers-reduced-motion: reduce`.
+- Motion: see Daylight below. Nothing moves under `prefers-reduced-motion: reduce`.
+
+## Daylight (the story page)
+
+The metaphor is the sun's path through one day: hourly matching asks whether
+the sun was up when the machines ran. The mark at full size is the hero.
+
+- Night sections (`.night`) use the dark tokens; `--night`, `--dusk`, `--sun`
+  and `--dawn` live in `tokens.css`. Amber is the only light.
+- Easing: one family, expo (`expo.out` to enter, `expo.inOut` to travel).
+- Durations: fast 200 ms (state changes), medium 600 ms (entrances),
+  slow 1600 ms (the day passing).
+- Character: sunrise. Nothing snaps; things brighten.
+- Only transform and opacity animate. Loops pause off screen.
+- Signature moment: scroll is the clock. The hero ring lights hour by hour,
+  each mark by the share of that hour's load its own certificates covered.
+- Every number on the page comes from the demo week, the Preview run record or
+  the test suite. No logos, quotes or invented figures.

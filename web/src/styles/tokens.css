@@ -48,8 +48,22 @@
   --container: 1200px;
   --gutter: clamp(1rem, 0.5rem + 2vw, 2rem);
 
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration: 200ms;
+  /* Daylight: one easing family (expo), three durations. */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-travel: cubic-bezier(0.87, 0, 0.13, 1);
+  --fast: 200ms;
+  --medium: 600ms;
+  --slow: 1600ms;
+  --duration: var(--fast);
+
+  /* The day: night sections, unlit hours, the one light, its glow. */
+  --night: #0c1420;
+  --night-deep: #070d16;
+  --dusk: #3a4b63;
+  --sun: #e5a93a;
+  --dawn: #f2ddb0;
+  --ring-base: var(--line);
+  --font-display: 'Instrument Sans Variable', var(--font-sans);
 }
 
 @media (prefers-color-scheme: dark) {

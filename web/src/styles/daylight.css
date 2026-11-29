@@ -1,0 +1,188 @@
+/* Daylight: night sections, the display face, light-catching buttons, the
+   header's progress line and the footer's hour strip. Values: brand.md. */
+
+.night {
+  --paper: var(--night);
+  --surface: #121d2c;
+  --surface-2: #182536;
+  --ink: #e9edf3;
+  --ink-2: #c9d1dc;
+  --muted: #9da9b9;
+  --line: #26354a;
+  --line-strong: #3a4b63;
+  --solar: #e5a93a;
+  --solar-soft: #4a3814;
+  --solar-ink: #f2c46b;
+  --unmatched: #5e6b7d;
+  --proof: #45c08a;
+  --proof-soft: #12352a;
+  --refuse: #f07b63;
+  --refuse-soft: #3d1d17;
+  --focus: #7fa8ff;
+  --on-ink: #0c1420;
+  --ring-base: var(--dusk);
+  background: var(--paper);
+  color: var(--ink);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ring-base: var(--dusk);
+  }
+  .night {
+    --paper: var(--night-deep);
+    --surface: #0f1928;
+    --surface-2: #142133;
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+.section-head h2 {
+  font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3.1rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  max-width: 22ch;
+}
+
+.solar-text {
+  color: var(--solar-ink);
+}
+
+.text-link {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  transition: color var(--fast) var(--ease-out), text-decoration-color var(--fast) var(--ease-out);
+}
+
+.text-link:hover {
+  color: var(--solar-ink);
+  text-decoration-color: currentColor;
+}
+
+.site-footer a:hover,
+.source-note a:hover,
+.fact-card a:hover {
+  color: var(--solar-ink);
+}
+
+/* The one button that catches the light: a glow fades in on hover and focus. */
+.button.glow {
+  position: relative;
+  isolation: isolate;
+  background: var(--sun);
+  border-color: var(--sun);
+  color: var(--night);
+}
+
+.button.glow::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  z-index: -1;
+  border-radius: 999px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--sun) 50%, transparent), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--fast) var(--ease-out);
+}
+
+.button.glow:hover {
+  background: #f0b955;
+}
+
+.button.glow:hover::after,
+.button.glow:focus-visible::after {
+  opacity: 1;
+}
+
+.night .button:not(.glow):not(.secondary) {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--night);
+}
+
+/* Header: night tone, with a line of daylight that fills as you scroll. */
+.site-header.night {
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  border-bottom-color: var(--line);
+}
+
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scroll-progress > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--dusk), var(--sun));
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* Footer: the visitor's own day, this hour lit. */
+.site-footer.night {
+  background: var(--paper);
+}
+
+.hour-strip {
+  display: grid;
+  gap: var(--space-3);
+  padding-bottom: var(--space-6);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+
+.hour-ticks {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 4px;
+  height: 28px;
+  overflow: hidden;
+}
+
+.hour-ticks span {
+  border-radius: 2px;
+  background: var(--dusk);
+}
+
+.hour-ticks span.past {
+  background: color-mix(in srgb, var(--sun) 30%, var(--dusk));
+}
+
+.hour-ticks span.on {
+  background: var(--sun);
+}
+
+.hour-ticks::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.14), transparent);
+  transform: translateX(-100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hour-strip[data-inview='true'] .hour-ticks::after {
+    animation: sweep 7s var(--ease-travel) infinite;
+  }
+}
+
+@keyframes sweep {
+  to {
+    transform: translateX(100%);
+  }
+}

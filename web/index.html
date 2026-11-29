@@ -9,6 +9,29 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="max-width: 68ch; margin: 3rem auto; padding: 0 1rem; font: 16px/1.6 system-ui, sans-serif">
+        <h1>Hourmark: prove every hour was clean, keep the load curve private</h1>
+        <p>
+          Hourmark lets a factory prove on Midnight that each hour of its electricity was matched by a renewable
+          certificate from that same hour, and that no certificate was counted twice, without publishing its hourly
+          load curve.
+        </p>
+        <p>
+          On real TEPCO Tokyo-area solar data, a solar contract sized to a week's consumption covers a synthetic
+          two-shift plant 100% by volume, but only 40.59% hour by hour.
+        </p>
+        <p>
+          The full scenario ran on Midnight Preview, a public network: contract
+          644c2efbab3ec19f1c7c9f958d8642394b5d013278c0e721fb9a0446fdcea331, ten transactions accepted, and a
+          double claim refused with "certificate already claimed".
+        </p>
+        <p>
+          This page and its no-wallet demo need JavaScript.
+          <a href="https://github.com/let-the-dreamers-rise/hourly-power-proof">Read the code and the evidence on GitHub</a>.
+        </p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -1,0 +1,388 @@
+/* Daylight sections: proof marquee, before and after, the pinned story,
+   the playground, stats, the month split and the close. */
+
+/* Proof marquee */
+.marquee-band {
+  padding-block: var(--space-5) var(--space-6);
+  border-top: 1px solid var(--line);
+}
+
+.marquee-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.marquee {
+  display: flex;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0 var(--space-3) 0 0;
+  list-style: none;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.marquee-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.marquee-toggle {
+  min-width: 64px;
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  cursor: pointer;
+  transition: border-color var(--fast) var(--ease-out), color var(--fast) var(--ease-out);
+}
+
+.marquee-toggle:hover {
+  border-color: var(--sun);
+  color: var(--solar-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-toggle {
+    display: none;
+  }
+}
+
+.marquee-step {
+  font-weight: 500;
+  color: var(--solar-ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: marquee 70s linear infinite;
+  }
+  .marquee[data-inview='false'] .marquee-track,
+  .marquee[data-paused='true'] .marquee-track,
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    mask-image: none;
+  }
+  .marquee-track {
+    flex-wrap: wrap;
+    flex-shrink: 1;
+    padding-inline: var(--gutter);
+  }
+  .marquee-track[aria-hidden='true'] {
+    display: none;
+  }
+}
+
+/* Before and after: the volume pane is revealed from the left over the hourly pane. */
+.compare {
+  position: relative;
+  overflow: hidden;
+  height: clamp(380px, 34vw, 460px);
+  padding: 0;
+  touch-action: pan-y;
+}
+
+.compare-pane {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--surface);
+}
+
+.compare-pane.volume {
+  background: var(--surface-2);
+}
+
+.compare-pane.hourly {
+  justify-items: end;
+  text-align: right;
+}
+
+.compare-label {
+  font: 500 var(--text-xs) / 1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.volume-block {
+  width: 100%;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--sun), color-mix(in srgb, var(--sun) 65%, var(--surface-2)));
+}
+
+.compare-figure {
+  font: 600 clamp(2rem, 1.3rem + 2.4vw, 3.4rem) / 1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+/* Each pane keeps its words on its own half, so the split never cuts a sentence. */
+.compare-note {
+  max-width: min(40ch, 44%);
+  color: var(--muted);
+}
+
+.week-grid {
+  display: grid;
+  gap: 3px;
+  align-content: center;
+  width: 100%;
+}
+
+.week-row {
+  display: grid;
+  grid-template-columns: 2.4rem repeat(24, minmax(0, 1fr));
+  gap: 3px;
+  align-items: center;
+}
+
+.week-day {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  text-align: left;
+}
+
+.week-cell {
+  height: clamp(10px, 2.1vw, 22px);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--sun) calc(var(--s) * 100%), var(--surface-2));
+}
+
+.compare-clip,
+.compare-inner,
+.compare-handle {
+  position: absolute;
+  inset: 0;
+}
+
+.compare-clip {
+  overflow: hidden;
+  transform: translateX(calc((var(--split) - 1) * 100%));
+}
+
+.compare-inner {
+  transform: translateX(calc((1 - var(--split)) * 100%));
+}
+
+.compare-handle {
+  pointer-events: none;
+  transform: translateX(calc(var(--split) * 100%));
+}
+
+.compare-handle > span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1px;
+  width: 2px;
+  background: var(--sun);
+}
+
+.compare-handle > span::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: var(--sun);
+  transition: transform var(--fast) var(--ease-out);
+}
+
+.compare-range {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.compare-range:hover + .compare-handle > span::after {
+  transform: scale(1.12);
+}
+
+.compare-range:focus-visible + .compare-handle > span::after {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .compare {
+    height: 440px;
+  }
+  .compare-pane {
+    padding: var(--space-4);
+  }
+  .compare-figure {
+    font-size: clamp(1.6rem, 1rem + 3vw, 2rem);
+  }
+  .compare-note {
+    font-size: var(--text-xs);
+  }
+  .week-row {
+    grid-template-columns: 2rem repeat(24, minmax(0, 1fr));
+    gap: 2px;
+  }
+}
+
+/* Stats */
+.stats .container {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.stats-grid > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line-strong);
+}
+
+.stats-grid dt {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.stats-grid dd {
+  margin: 0;
+}
+
+.stat-figure {
+  font: 600 clamp(2rem, 1.3rem + 2.4vw, 3.4rem) / 1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 1000px) {
+  .stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* One month, then its 720 hours */
+.month-split {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-6);
+}
+
+.month-split svg {
+  display: block;
+  width: 100%;
+  height: 56px;
+}
+
+.month-bar {
+  fill: var(--unmatched);
+  opacity: 0.18;
+}
+
+.month-hour {
+  fill: var(--solar);
+}
+
+.month-split figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+/* The close */
+.closing-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.closing-ring {
+  width: min(100%, 400px);
+  justify-self: center;
+}
+
+.closing-copy {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.closing h2 {
+  font-size: clamp(2rem, 1.2rem + 3vw, 3.8rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  max-width: 16ch;
+}
+
+@media (max-width: 899px) {
+  .closing-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+  .closing-ring {
+    width: min(64vw, 280px);
+  }
+}

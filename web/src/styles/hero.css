@@ -1,0 +1,214 @@
+/* The hero: copy beside the day ring. On wide screens with motion the stage
+   sticks while its track scrolls, and the scroll runs the day. */
+
+.hero {
+  position: relative;
+}
+
+.hero-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: var(--space-7);
+  align-items: center;
+  padding-block: var(--space-8);
+}
+
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .hero-track {
+    height: 260vh;
+  }
+  .hero-stage {
+    position: sticky;
+    top: 64px;
+    min-height: calc(100svh - 64px);
+    padding-block: var(--space-6);
+  }
+}
+
+.hero-copy {
+  display: grid;
+  gap: var(--space-5);
+  align-content: center;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 1.3rem + 4.4vw, 5.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  max-width: 13ch;
+}
+
+.hero .lead {
+  max-width: 50ch;
+}
+
+.hero-visual {
+  margin: 0;
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+}
+
+.claim-sold {
+  font-size: var(--text-lg);
+  color: var(--muted);
+}
+
+.claim-figure {
+  font: 600 var(--text-2xl) / 1 var(--font-display);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.ring-wrap {
+  position: relative;
+  width: min(100%, 540px, 62svh);
+  aspect-ratio: 1;
+}
+
+.day-ring {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.day-ring .tick-base,
+.day-ring .tick-light {
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+
+.day-ring .tick-base {
+  stroke: var(--ring-base);
+}
+
+.day-ring .tick-light {
+  stroke: var(--sun);
+}
+
+.glow-stop-in {
+  stop-color: var(--sun);
+  stop-opacity: 0.16;
+}
+
+.glow-stop-out {
+  stop-color: var(--sun);
+  stop-opacity: 0;
+}
+
+.sun-core {
+  fill: #fff3d6;
+}
+
+.sun-halo {
+  fill: var(--sun);
+  opacity: 0.35;
+}
+
+.ring-readout {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-1);
+  text-align: center;
+  pointer-events: none;
+}
+
+.ring-clock {
+  font-size: var(--text-sm);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.ring-figure {
+  min-width: 5.4ch;
+  font: 600 clamp(2.3rem, 1.5rem + 3vw, 4.2rem) / 1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  color: var(--solar-ink);
+}
+
+.ring-caption {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.ring-hover {
+  min-height: 1.6em;
+  font-size: var(--text-sm);
+  color: var(--muted);
+  white-space: pre;
+  opacity: 0.6;
+  transition: opacity var(--fast) var(--ease-out);
+}
+
+.ring-hover[data-shown='true'] {
+  opacity: 1;
+  color: var(--ink-2);
+}
+
+@media (hover: none) {
+  .ring-hover {
+    display: none;
+  }
+}
+
+.hero-caption {
+  max-width: 48ch;
+  text-align: center;
+  color: var(--muted);
+}
+
+.scroll-hint {
+  position: absolute;
+  left: var(--gutter);
+  bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.scroll-hint::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--sun);
+  transform-origin: left center;
+  animation: hint 2.4s var(--ease-travel) infinite;
+}
+
+@keyframes hint {
+  0% {
+    transform: scaleX(0);
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 899px) {
+  .hero-stage {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    padding-block: var(--space-7);
+  }
+  .ring-wrap {
+    width: min(100%, 420px);
+  }
+  .scroll-hint {
+    display: none;
+  }
+}

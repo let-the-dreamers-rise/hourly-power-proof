@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { publishedAudits } from '../data/auditPackages';
 import { LOCAL, NETWORK_TITLE, PUBLIC_RUN, type DeploymentRecord } from '../data/evidence';
 import { dayLabel, shortHex } from '../lib/format';
+import { CIRCUIT_LABEL } from '../lib/proofs';
 import { LIVE_INDEXERS } from '../live/liveLedger';
 import { useLiveLedger } from '../live/useLiveLedger';
 import { LiveAudit } from './LiveAudit';
@@ -15,15 +16,6 @@ const liveSource = (record: DeploymentRecord | undefined): { indexer: string; ad
   if (!record?.contractAddress) return undefined;
   const indexer = record.network === 'local' ? LOCAL_INDEXER : LIVE_INDEXERS[record.network];
   return indexer ? { indexer, address: record.contractAddress } : undefined;
-};
-
-const CIRCUIT_LABEL: Readonly<Record<string, string>> = {
-  deploy: 'Deploy contract',
-  addIssuer: 'Register issuer',
-  addAttestor: 'Register attestor',
-  issueCertificateBatch: 'Issue certificates',
-  attestMeterDay: 'Attest meter-day',
-  claimDay: 'Claim day',
 };
 
 type RunProps = { readonly record: DeploymentRecord; readonly title: string; readonly note: string };
@@ -123,11 +115,13 @@ const RunRecord = (props: RunProps) => {
 };
 
 export const Evidence = () => (
-  <section className="section" id="evidence" aria-labelledby="evidence-title">
+  <section className="section night" id="evidence" aria-labelledby="evidence-title">
     <div className="container">
       <div className="section-head">
         <p className="eyebrow">Proved, not simulated</p>
-        <h2 id="evidence-title">On a real Midnight network</h2>
+        <h2 id="evidence-title" data-reveal="heading">
+          On a real Midnight network
+        </h2>
         <p className="lead">
           The browser demo skips proof generation. These runs did not: each step was proved on a Midnight proof server
           and accepted by the network. A refused claim never reaches the chain, because no valid proof for it exists.

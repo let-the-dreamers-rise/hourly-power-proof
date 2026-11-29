@@ -1,0 +1,285 @@
+/* Six rules, one card each, each with its own loop. Loops use transform and
+   opacity only, run only while the grid is on screen, and stop under
+   prefers-reduced-motion. */
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bento-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  overflow: hidden;
+  transition: transform var(--fast) var(--ease-out), border-color var(--fast) var(--ease-out);
+}
+
+.bento-card.wide {
+  grid-column: span 2;
+}
+
+.bento-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 55% at 30% 0%, color-mix(in srgb, var(--sun) 16%, transparent), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--medium) var(--ease-out);
+}
+
+.bento-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--line-strong);
+}
+
+.bento-card:hover::before {
+  opacity: 1;
+}
+
+.bento-card h3 {
+  font-size: var(--text-lg);
+}
+
+.bento-refusal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.bento-refusal code {
+  font-size: var(--text-xs);
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1000px) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .bento {
+    grid-template-columns: 1fr;
+  }
+  .bento-card.wide {
+    grid-column: auto;
+  }
+}
+
+/* Drawings */
+.g-art {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  overflow: visible;
+}
+
+.g-art * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.g-tick {
+  stroke: var(--dusk);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.g-on {
+  stroke: var(--sun);
+}
+
+.g-label {
+  font: 10px var(--font-mono);
+  fill: var(--muted);
+}
+
+.g-chip,
+.g-key,
+.g-sun,
+.g-dot,
+.g-slot-dot {
+  fill: var(--sun);
+}
+
+.g-chip-text {
+  font: 600 12px var(--font-mono);
+  fill: var(--night);
+}
+
+.g-slot,
+.g-ember-ring {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 2;
+}
+
+.g-slot {
+  stroke-dasharray: 4 4;
+}
+
+.g-key-other,
+.g-flame {
+  fill: var(--unmatched);
+}
+
+.g-key-other {
+  opacity: 0;
+}
+
+.g-wind {
+  fill: none;
+  stroke: var(--proof);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.g-strike {
+  stroke: var(--refuse);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.g-ember {
+  fill: var(--sun);
+  opacity: 0.25;
+}
+
+.g-move-second {
+  opacity: 0;
+}
+
+.g-slot-dot {
+  opacity: 0.55;
+}
+
+.g-figure {
+  font: 600 34px var(--font-display);
+  fill: var(--ink);
+}
+
+.g-ghost {
+  fill: var(--refuse);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bento .g-move-hour {
+    animation: g-hour 5s var(--ease-travel) infinite;
+  }
+  .bento .g-move-key {
+    animation: g-key 5s var(--ease-travel) infinite;
+  }
+  .bento .g-move-key-other {
+    animation: g-key-other 5s var(--ease-travel) infinite;
+  }
+  .bento .g-pulse {
+    animation: g-pulse 2.6s var(--ease-travel) infinite;
+  }
+  .bento .g-delay {
+    animation-delay: 0.6s;
+  }
+  .bento .g-fade {
+    animation: g-fade 2.6s var(--ease-travel) infinite;
+  }
+  .bento .g-move-first {
+    animation: g-first 5s var(--ease-travel) infinite;
+  }
+  .bento .g-move-second {
+    animation: g-second 5s var(--ease-travel) infinite;
+  }
+  .bento .g-ember {
+    animation: g-ember 5s var(--ease-travel) infinite;
+  }
+  .bento .g-slot-dot {
+    animation: g-slots 2.4s var(--ease-travel) infinite;
+  }
+  .bento .g-ghost {
+    animation: g-ghost 4s var(--ease-travel) infinite;
+  }
+  .bento[data-inview='false'] * {
+    animation-play-state: paused !important;
+  }
+}
+
+@keyframes g-hour {
+  0%, 12% { transform: translate(0, 0); }
+  26%, 40% { transform: translate(0, 16px); }
+  50% { transform: translate(0, 0); }
+  64% { transform: translate(128px, 0); }
+  68% { transform: translate(120px, 0); }
+  72% { transform: translate(128px, 0); }
+  76% { transform: translate(122px, 0); }
+  90%, 100% { transform: translate(0, 0); }
+}
+
+@keyframes g-key {
+  0%, 8% { transform: translateX(0); opacity: 1; }
+  26%, 40% { transform: translateX(106px); opacity: 1; }
+  48% { transform: translateX(0); opacity: 0; }
+  100% { transform: translateX(0); opacity: 0; }
+}
+
+@keyframes g-key-other {
+  0%, 50% { transform: translateX(0); opacity: 0; }
+  56% { opacity: 1; }
+  70% { transform: translateX(84px); opacity: 1; }
+  75% { transform: translateX(66px); }
+  80% { transform: translateX(80px); }
+  94% { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(0); opacity: 0; }
+}
+
+@keyframes g-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+
+@keyframes g-fade {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 0.35; }
+}
+
+@keyframes g-first {
+  0%, 6% { transform: translateX(0); opacity: 1; }
+  28% { transform: translateX(130px); opacity: 1; }
+  34%, 100% { transform: translateX(130px); opacity: 0; }
+}
+
+@keyframes g-ember {
+  0%, 26% { opacity: 0.25; }
+  32%, 88% { opacity: 1; }
+  100% { opacity: 0.25; }
+}
+
+@keyframes g-second {
+  0%, 44% { transform: translateX(0); opacity: 0; }
+  48% { opacity: 1; }
+  62% { transform: translateX(98px); opacity: 1; }
+  66% { transform: translateX(84px); }
+  70% { transform: translateX(96px); }
+  86% { transform: translateX(0); opacity: 1; }
+  92%, 100% { transform: translateX(0); opacity: 0; }
+}
+
+@keyframes g-slots {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes g-ghost {
+  0%, 20% { transform: translateY(0); opacity: 0; }
+  38% { transform: translateY(-16px); opacity: 0.9; }
+  52% { transform: translateY(-16px); opacity: 0.9; }
+  68%, 100% { transform: translateY(0); opacity: 0; }
+}

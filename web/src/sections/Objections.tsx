@@ -36,7 +36,7 @@ export const Objections = () => (
     <div className="container narrow">
       <div className="section-head">
         <p className="eyebrow">Fair questions</p>
-        <h2 id="questions-title">What a sceptical buyer would ask</h2>
+        <h2 id="questions-title" data-reveal="heading">What a sceptical buyer would ask</h2>
       </div>
       <div className="faq">
         {ITEMS.map((item) => (

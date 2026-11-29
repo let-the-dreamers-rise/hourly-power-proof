@@ -41,7 +41,7 @@ export const Integrate = () => (
     <div className="container">
       <div className="section-head">
         <p className="eyebrow">For registries, utilities and ESG platforms</p>
-        <h2 id="integrate-title">Integrate with the data you already export</h2>
+        <h2 id="integrate-title" data-reveal="heading">Integrate with the data you already export</h2>
         <p className="lead">
           Nothing here needs a new data format. Registries export certificate bundles, meters export interval CSVs,
           and the SDK turns both into what the contract checks.
@@ -49,7 +49,7 @@ export const Integrate = () => (
       </div>
       <ul className="pieces">
         {PIECES.map((p) => (
-          <li key={p.name} className="card piece">
+          <li key={p.name} className="card piece" data-reveal="item">
             <code>{p.name}</code>
             <p className="muted">{p.body}</p>
           </li>

@@ -2,6 +2,8 @@
 // Who it is for, and why Japan first. Every figure links to its source; the
 // companies named are context, not partners or users.
 
+import { MonthSplit } from '../components/MonthSplit';
+
 type Fact = {
   readonly figure: string;
   readonly title: string;
@@ -61,16 +63,17 @@ export const JapanFirst = () => (
     <div className="container">
       <div className="section-head">
         <p className="eyebrow">Who it is for</p>
-        <h2 id="who-title">Japan first: supplier factories proving their hours to their customers</h2>
+        <h2 id="who-title" data-reveal="heading">Japan first: supplier factories proving their hours to their customers</h2>
         <p className="lead">
           A large manufacturer asks its suppliers for renewable-electricity figures. Hour by hour, that request becomes
           a request for each supplier&rsquo;s load curve, which is its production schedule and a lever in every price
           negotiation. Hourmark lets the supplier answer with a figure the customer can check, and keep the curve.
         </p>
       </div>
+      <MonthSplit />
       <ul className="fact-grid">
         {FACTS.map((f) => (
-          <li key={f.title} className="card fact-card">
+          <li key={f.title} className="card fact-card" data-reveal="item">
             <p className="fact-figure mono">{f.figure}</p>
             <h3>{f.title}</h3>
             <p className="small-text">{f.body}</p>

@@ -53,13 +53,13 @@ export const HiddenPublic = () => (
     <div className="container">
       <div className="section-head">
         <p className="eyebrow">Selective disclosure</p>
-        <h2 id="private-title">What stays private, what goes public</h2>
+        <h2 id="private-title" data-reveal="heading">What stays private, what goes public</h2>
         <p className="lead">
           The meter-data provider and the registry see what they see today. Nobody else learns more than the figure the
           factory chooses to report.
         </p>
       </div>
-      <div className="table-scroll card">
+      <div className="table-scroll card" data-reveal="item">
         <table className="disclosure-table">
           <thead>
             <tr>
