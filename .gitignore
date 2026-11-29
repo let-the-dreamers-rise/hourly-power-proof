@@ -23,3 +23,6 @@ web/public/zk/
 
 # editor and agent config
 .claude/
+
+# demo video project (Remotion; large media, not part of the product)
+video/
