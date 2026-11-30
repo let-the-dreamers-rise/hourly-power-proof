@@ -163,8 +163,9 @@ Midnight, Compact, Midnight.js, TypeScript, React, Vite, Vitest, Node.js, Docker
 
 ## Video upload (owner only)
 
-File: `video/out/hourmark-demo.mp4` (1920x1080, about 2:15, narrated, captions burned in;
-`hourmark-demo-voice-only.mp4` has no music). Upload as Unlisted or Public, then paste the link
+File: `video/out/Hourmark-demo-video.mp4` (1920x1080, 2:04, H.264, narrated, captions burned
+in, -16 LUFS; `Hourmark-demo-video-voice-only.mp4` has no music). Every shot is a recording of
+the hosted site. Upload as Unlisted or Public, then paste the link
 in the Demo video row above.
 
 - Title: Hourmark: prove every hour was clean, keep the load curve private (Midnight)
