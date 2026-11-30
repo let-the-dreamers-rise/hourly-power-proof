@@ -152,7 +152,34 @@ Midnight, Compact, Midnight.js, TypeScript, React, Vite, Vitest, Node.js, Docker
 ## Assets
 
 - 512 px icon: `docs/submission/icon-512.png` (drawn by `scripts/make-icon.py` from the brand mark)
-- Gallery screenshots: TODO (story page, demo split view, refusal, auditor view)
+- Gallery screenshots (2880x1800, from the hosted site), in `docs/submission/gallery/`:
+  1. `1-story-hero.png`: the demo week, 100.00% by volume against 40.59% hour by hour
+  2. `2-same-week-two-answers.png`: the before/after split
+  3. `3-demo-private-vs-public.png`: what the factory holds against what the ledger receives
+  4. `4-six-cheats-refused.png`: six cheating attempts, each refused by the contract
+  5. `5-auditor-catches-altered-reading.png`: the auditor's check failing on a halved reading
+  6. `6-live-audit-midnight-preview.png`: the real claim audited against Midnight Preview
+  7. `7-japan-first.png`: the sourced case for Japan first
+
+## Video upload (owner only)
+
+File: `video/out/hourmark-demo.mp4` (1920x1080, about 2:15, narrated, captions burned in;
+`hourmark-demo-voice-only.mp4` has no music). Upload as Unlisted or Public, then paste the link
+in the Demo video row above.
+
+- Title: Hourmark: prove every hour was clean, keep the load curve private (Midnight)
+- Description:
+
+  > Hourmark is a Midnight contract for hourly clean-power claims. A factory proves what share
+  > of each hour was matched by renewable certificates, and that no certificate was counted
+  > twice, without publishing its load curve. The video shows the story page, the no-wallet
+  > demo (six cheating attempts refused), the auditor's tamper check, and the real claim
+  > audited live against Midnight Preview. The factory and its data are synthetic; nobody
+  > uses this in production yet.
+  >
+  > Site: https://hourmark-one.vercel.app
+  > Code: https://github.com/let-the-dreamers-rise/hourly-power-proof
+  > Built for the Midnight Buildathon, Wave 3.
 
 ## Before pressing Submit (owner only)
 
